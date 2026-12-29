@@ -158,7 +158,8 @@ $('again').onclick=()=>{picks=Array(T).fill('');at=0;name='';$('msg').textConten
 /* ---------- postcard ---------- */
 const fit=(x,t,w,s,f)=>{do x.font=`${f[0]} ${s}px ${f[1]}`;while(x.measureText(t).width>w&&(s-=4)>30)};
 const postcard=async()=>{
- try{await Promise.all([document.fonts.load('700 90px "DM Sans"'),document.fonts.load('600 60px Caveat')])}catch{}
+ /* Don't let slow fonts hold up a postcard. */
+ try{await Promise.race([Promise.all([document.fonts.load('700 90px "DM Sans"'),document.fonts.load('600 60px Caveat')]),new Promise(r=>setTimeout(r,3000))])}catch{}
  const c=document.createElement('canvas');c.width=1200;c.height=1300;const x=c.getContext('2d'),K=1120/1760;
  x.fillStyle='#f5f0e9';x.fillRect(0,0,1200,1300);x.save();x.beginPath();x.rect(40,40,1120,840);x.clip();x.fillStyle=skyColour();x.fillRect(40,40,1120,840);
  for(const l of layers()){if(!l.src)continue;const im=await createImageBitmap(await(await fetch('img/'+l.src+V)).blob());x.drawImage(im,40+l.b[0]*K,40+l.b[1]*K,l.b[2]*K,l.b[3]*K)}
