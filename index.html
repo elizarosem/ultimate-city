@@ -16,7 +16,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
 svg{display:block;width:100%;height:auto}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 main{max-width:1240px;margin:auto;padding:20px max(16px,4vw) 40px}
-header{margin-bottom:16px}header h1{font-size:clamp(30px,5vw,50px)}header p{color:var(--soft);font-size:15px;margin-top:4px}
+header{margin-bottom:16px}header h1{font-size:clamp(25px,5vw,50px)}header p{color:var(--soft);font-size:15px;margin-top:4px}
 .stage{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:900px){.stage{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:40px;align-items:center}}
 #scene{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:#f2c6a5;transition:background-color .6s}#scene img,#scene i{position:absolute;display:block}#scene i{background:#f5f0e9;color:#0d1b3e;font:600 clamp(9px,1.25vw,13px)/1.25 "DM Sans",sans-serif;padding:.5em .7em;border-radius:3px;transform:translate(-50%,-50%);text-align:center;width:max-content;max-width:9.5em}
@@ -47,9 +47,10 @@ footer{margin-top:32px;font-size:13px;color:var(--soft);max-width:70ch}#msg{font
 #theme{font:700 clamp(28px,8vw,54px)/1.1 Caveat,cursive;color:#c8402a;white-space:nowrap;padding:clamp(8px,2vw,14px) 0 2px}
 #card [hidden],#bar[hidden],#intro[hidden]{display:none}#line{margin:12px 0 18px}
 @media(min-width:900px){#theme{font-size:clamp(26px,3vw,42px)}}
+h1 span{display:block}
 </style></head><body>
 <main>
-<header id="intro"><h1>Build your ultimate city</h1><p>Ten choices between San Francisco and Sydney. One city that’s all yours.</p></header>
+<header id="intro"><h1>Two Harbors, One Horizon. <span>But what would be your ultimate city?</span></h1><p>Ten choices between San Francisco and Sydney. One city that’s all yours.</p></header>
 <div class="stage">
 <div><div id="card"><canvas id="greet" width="1100" height="310" role="img" aria-label="Greetings from your city" hidden></canvas><div id="scene"></div><p id="theme" hidden>The Aussie Gala 2027</p></div><div id="bar" aria-hidden="true"></div></div>
 <section id="play"><p class="step" id="step"></p><h2 id="q" tabindex="-1"></h2><div id="cards"></div>
@@ -60,7 +61,7 @@ footer{margin-top:32px;font-size:13px;color:var(--soft);max-width:70ch}#msg{font
 <footer id="credits" hidden>Photos on Unsplash by Henrique Felix, Gabriel Tovar, Timo Wielink, Joshua Sortino, Ilse Orsel, Luke White, Dominic Kurniawan Suryaputra, James Wainscoat, Gary Runn, Snappr, Maria Klichik, Lisha Riabinina, Yvette Goldberg, Federico Bottos, CHUTTERSNAP, Jo Quinn, Patrick Hodskins and Vida Huang.</footer></main>
 <script>
 {
-const $=i=>document.getElementById(i),V='?v=10';
+const $=i=>document.getElementById(i),V='?v=11';
 /* Each picture's place in a 1760 x 1320 scene: x, y, width, height. A name ending _gg is its place when the Golden Gate is chosen, and _op when the Opera House takes the right-hand shore. */
 const AT={"hb": [0, 433, 1760, 887],
  "gg": [0, 23, 1760, 1297],
@@ -99,7 +100,7 @@ const AT={"hb": [0, 433, 1760, 887],
  "coffee": [508, 895, 410, 367]};
 /* img: cut-out photo in the scene, card: picture on the choice, tag: where a missing photo's label goes */
 const rounds=[
- {k:'sky',q:'First, choose your weather',s:{n:'Karl the Fog',t:'Bring a layer. Always bring a layer.',card:'fog'},y:{n:'Harbour sunshine',t:'Slip, slop, slap and stay out all day.',card:'sun'}},
+ {k:'sky',q:'First, choose your weather',s:{n:'Karl the Fog',t:'Always bring a jacket.',card:'fog'},y:{n:'Sydney sunshine',t:'Always wear sunscreen.',card:'sun'}},
  {k:'bridge',q:'Now, pick your bridge',s:{n:'Golden Gate Bridge',t:'Painted International Orange.',img:'gg',card:'gg'},y:{n:'Harbour Bridge',t:'Locals call it the Coathanger.',img:'hb',card:'hb'}},
  {k:'land',q:'A landmark for the postcard',s:{n:'Transamerica Pyramid',t:'The point of the whole skyline.',img:'pyramid',card:'pyramid'},y:{n:'Opera House',t:'Sails up in every season.',img:'opera',card:'opera'}},
  {k:'home',q:'Where will everyone live?',s:{n:'Painted Ladies',t:'Victorian charm in full colour.',img:'ladies',card:'ladies'},y:{n:'Terrace houses',t:'Iron lace and a front gate that squeaks.',img:'jacaranda',card:'terraces'}},
