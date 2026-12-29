@@ -50,7 +50,7 @@ footer{margin-top:32px;font-size:13px;color:var(--soft);max-width:70ch}#msg{font
 h1 span{display:block}
 </style></head><body>
 <main>
-<header id="intro"><h1>Two Harbors, One Horizon. <span>But what would be your ultimate city?</span></h1><p>Ten choices between San Francisco and Sydney. One city that’s all yours.</p></header>
+<header id="intro"><h1>Two Harbors, One Horizon. <span>But what would be your ultimate city?</span></h1></header>
 <div class="stage">
 <div><div id="card"><canvas id="greet" width="1100" height="310" role="img" aria-label="Greetings from your city" hidden></canvas><div id="scene"></div><p id="theme" hidden>The Aussie Gala 2027</p></div><div id="bar" aria-hidden="true"></div></div>
 <section id="play"><p class="step" id="step"></p><h2 id="q" tabindex="-1"></h2><div id="cards"></div>
@@ -61,7 +61,7 @@ h1 span{display:block}
 <footer id="credits" hidden>Photos on Unsplash by Henrique Felix, Gabriel Tovar, Timo Wielink, Joshua Sortino, Ilse Orsel, Luke White, Dominic Kurniawan Suryaputra, James Wainscoat, Gary Runn, Snappr, Maria Klichik, Lisha Riabinina, Yvette Goldberg, Federico Bottos, CHUTTERSNAP, Jo Quinn, Patrick Hodskins and Vida Huang.</footer></main>
 <script>
 {
-const $=i=>document.getElementById(i),V='?v=13';
+const $=i=>document.getElementById(i),V='?v=14';
 /* Each picture's place in a 1760 x 1320 scene: x, y, width, height. A name ending _gg is its place when the Golden Gate is chosen, and _op when the Opera House takes the right-hand shore. */
 const AT={"hb": [0, 433, 1760, 887],
  "gg": [0, 23, 1760, 1297],
@@ -101,11 +101,11 @@ const AT={"hb": [0, 433, 1760, 887],
 /* img: cut-out photo in the scene, card: picture on the choice, tag: where a missing photo's label goes */
 const rounds=[
  {k:'sky',q:'First, choose your weather',s:{n:'Karl the Fog',t:'Always bring a jacket.',card:'fog'},y:{n:'Sydney sunshine',t:'Always wear sunscreen.',card:'sun'}},
- {k:'bridge',q:'Now, pick your bridge',s:{n:'Golden Gate Bridge',t:'That iconic red.',img:'gg',card:'gg'},y:{n:'Harbour Bridge',t:'Locals call it the Coathanger.',img:'hb',card:'hb'}},
+ {k:'bridge',q:'Now, pick your bridge',s:{n:'Golden Gate Bridge',t:'Don’t call it red.',img:'gg',card:'gg'},y:{n:'Harbour Bridge',t:'Locals call it the Coathanger.',img:'hb',card:'hb'}},
  {k:'land',q:'A landmark for the postcard',s:{n:'Transamerica Pyramid',t:'The point of the whole skyline.',img:'pyramid',card:'pyramid'},y:{n:'Opera House',t:'Sails up in every season.',img:'opera',card:'opera'}},
  {k:'home',q:'Where will you live?',s:{n:'Painted Ladies',t:'Victorian beauty.',img:'ladies',card:'ladies'},y:{n:'Terrace house',t:'Iron lace and no insulation.',img:'jacaranda',card:'terraces'}},
  {k:'go',q:'How will you get around?',s:{n:'Cable car',t:'Straight up the hill.',img:'cable',card:'cable'},y:{n:'Manly ferry',t:'The best commute on the water.',img:'ferry',card:'ferry'}},
- {k:'wake',q:'What did you get out of bed for?',s:{n:'Bottomless brunch',t:'Closer to midday than morning.',img:'coupe',card:'brunch'},y:{n:'Flat white',t:'Following an early morning workout.',img:'coffee',card:'coffee'}},
+ {k:'wake',q:'What will you get out of bed for?',s:{n:'Bottomless brunch',t:'Closer to midday than morning.',img:'coupe',card:'brunch'},y:{n:'Flat white',t:'Following an early morning workout.',img:'coffee',card:'coffee'}},
  {k:'loc',q:'Which cheeky locals move in?',s:{n:'Sea lions',t:'Cute from afar.',img:'sealion',card:'sealion'},y:{n:'Ibis',t:'Affectionately known as the Bin Chicken.',img:'ibis',card:'ibis'}},
  {k:'food',q:'What’s worth the queue?',s:{n:'Mission burrito',t:'Always worth the trip.',img:'burrito',card:'burrito'},y:{n:'Marrickville bánh\u00a0mì',t:'With crispy pork.',img:'banhmi',card:'banhmi'}},
  {k:'brag',q:'What’s everyone bragging about?',s:{n:'A powder day in Tahoe',t:'Back in the city for dinner.',img:'tahoe',card:'tahoe'},y:{n:'A surf before work',t:'The water was beautiful, actually.',img:'surf',card:'surf'}},
