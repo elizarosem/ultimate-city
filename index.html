@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Build your ultimate city</title>
-<meta name="claude:search" content="An interactive photo collage city builder for the 51st Australian Gala. Guests make ten picks between San Francisco and Sydney and watch a surreal harbour city assemble from cut-out photographs, with giant food and animals. They can name the city, rename it and save a postcard. A playful this-or-that quiz in cream and navy.">
+<meta name="claude:search" content="An interactive photo collage city builder for the 51st Australian Gala. Guests make ten picks between San Francisco and Sydney and watch a surreal harbour city assemble from cut-out photographs, with giant food and animals. The city gets a hybrid name and guests can save it as a postcard. A playful this-or-that quiz in cream and navy.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@700&family=Lobster&display=swap">
@@ -33,7 +33,7 @@ h2{font-size:clamp(24px,3.4vw,34px)}
 .quiet{background:none;border:0;padding:0 6px;text-decoration:underline;text-underline-offset:4px}
 .main{background:var(--ink);color:var(--bg);border:0;border-radius:4px;padding:0 22px;font-weight:600}
 label{font-size:14px;color:var(--soft)}
-#name{width:100%;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:none;font-size:clamp(30px,4.6vw,44px);font-weight:700;letter-spacing:-.03em;padding:0 0 4px}
+
 #mix{margin:14px 0 4px;font-weight:600}#line{margin-bottom:16px}
 
 
@@ -54,14 +54,13 @@ footer{margin-top:32px;font-size:13px;color:var(--soft);max-width:70ch}#msg{font
 <div><div id="card"><canvas id="greet" width="1100" height="310" role="img" aria-label="Greetings from your city" hidden></canvas><div id="scene"></div><p id="theme" hidden>The Aussie Gala 2027</p></div><div id="bar" aria-hidden="true"></div></div>
 <section id="play"><p class="step" id="step"></p><h2 id="q" tabindex="-1"></h2><div id="cards"></div>
 <div class="row"><button class="quiet" id="back">Back</button><button class="quiet" id="lucky">Surprise me</button></div></section>
-<section id="done" hidden><label for="name">Your city is called</label><input id="name" maxlength="22" autocomplete="off" spellcheck="false">
-<p id="line"></p>
+<section id="done" hidden><p id="line"></p>
 <div class="row"><button class="main" id="save">Save my postcard</button><button class="quiet" id="again">Start again</button></div><p id="msg" role="status"></p></section>
 </div>
 <footer id="credits" hidden>Photos on Unsplash by Henrique Felix, Gabriel Tovar, Timo Wielink, Joshua Sortino, Ilse Orsel, Luke White, Dominic Kurniawan Suryaputra, James Wainscoat, Gary Runn, Snappr, Maria Klichik, Lisha Riabinina, Yvette Goldberg, Federico Bottos, CHUTTERSNAP, Jo Quinn, Patrick Hodskins and Vida Huang.</footer></main>
 <script>
 {
-const $=i=>document.getElementById(i),V='?v=8';
+const $=i=>document.getElementById(i),V='?v=9';
 /* Each picture's place in a 1760 x 1320 scene: x, y, width, height. A name ending _gg is its place when the Golden Gate is chosen, and _op when the Opera House takes the right-hand shore. */
 const AT={"hb": [0, 433, 1760, 887],
  "gg": [0, 23, 1760, 1297],
@@ -143,21 +142,20 @@ const draw=pop=>{const s=$('scene');s.style.backgroundColor=skyColour();const ol
 const card=(r,v)=>{const o=r[v];return `<button data-v="${v}">${o.card?`<img src="img/t_${o.card}.jpg${V}" alt="">`:'<em>Photo to come</em>'}<span><b>${o.n}</b><small>${o.t}</small></span></button>`};
 
 /* ---------- state ---------- */
-let picks=Array(T).fill(''),at=0,name='';
-const KEY='ultimate-city-v1',state=()=>({picks,at,name});
+let picks=Array(T).fill(''),at=0;
+const KEY='ultimate-city-v1',state=()=>({picks,at});
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(state()))}catch{}};
-const count=()=>picks.filter(p=>p=='s').length,cityName=()=>name.trim()||N[count()];
+const count=()=>picks.filter(p=>p=='s').length,cityName=()=>N[count()];
 const ui=focus=>{
  const end=at>=T;$('play').hidden=end;$('done').hidden=!end;$('bar').hidden=end;$('credits').hidden=$('greet').hidden=$('theme').hidden=!end;$('card').classList.toggle('done',end);if(end){showGreeting();fonts().then(showGreeting)}
  $('bar').innerHTML=picks.map(p=>`<i class="${p}"></i>`).join('');
  if(!end){const r=rounds[at];$('step').textContent=`${at+1} of ${T}`;$('q').textContent=r.q;$('cards').innerHTML=card(r,'s')+card(r,'y');$('back').hidden=!at;if(focus)$('q').focus({preventScroll:true})}
- else{$('name').value=cityName();$('line').textContent=L[count()];}
+ else{$('line').textContent=L[count()];}
  keep()};
 $('cards').onclick=e=>{const b=e.target.closest('button');if(!b)return;picks[at]=b.dataset.v;draw(1);at=picks.indexOf('');if(at<0)at=T;ui(1);if(at>=T)scrollTo({top:0,behavior:'smooth'})};
 $('back').onclick=()=>{at--;picks[at]='';draw();ui(1)};
 $('lucky').onclick=()=>{picks=picks.map((p,i)=>p||(Math.random()<.5?'s':'y'));at=T;draw(1);ui()};
-$('name').oninput=e=>{name=e.target.value;keep();showGreeting()};$('name').onblur=()=>$('name').value=cityName();
-$('again').onclick=()=>{picks=Array(T).fill('');at=0;name='';$('msg').textContent='';draw();ui(1);scrollTo({top:0})};
+$('again').onclick=()=>{picks=Array(T).fill('');at=0;$('msg').textContent='';draw();ui(1);scrollTo({top:0})};
 
 /* ---------- postcard ---------- */
 const fit=(x,t,w,s,f)=>{do x.font=`${f[0]} ${s}px ${f[1]}`;while(x.measureText(t).width>w&&(s-=4)>30)};
@@ -190,7 +188,7 @@ $('save').onclick=async()=>{const m=$('msg');m.textContent='Making your postcard
 /* ---------- start ---------- */
 const start=d=>{let s=d?.picks?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
  if(Array.isArray(s?.picks)&&s.picks.length==9)s.picks.push('');
- if(Array.isArray(s?.picks)&&s.picks.length==T&&s.picks.every(p=>['','s','y'].includes(p))){picks=s.picks;at=picks.indexOf('');if(at<0)at=T;name=String(s.name||'').slice(0,22)}draw();ui()};
+ if(Array.isArray(s?.picks)&&s.picks.length==T&&s.picks.every(p=>['','s','y'].includes(p))){picks=s.picks;at=picks.indexOf('');if(at<0)at=T;}draw();ui()};
 [...new Set([...Object.keys(AT).filter(n=>!/_gg$|_op$|sky/.test(n)),'cable_gg'])].forEach(n=>new Image().src='img/'+n+'.webp'+V);
 window.claude?.hot?.snapshot?.(state);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
