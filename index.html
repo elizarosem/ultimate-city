@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Build your ultimate city</title>
-<meta name="claude:search" content="An interactive city builder for the 51st Australian Gala. Guests make ten picks between San Francisco and Sydney, from bridges to wine regions, and watch an illustrated harbour city assemble. They can name the city, swap any pick and save a postcard. A playful this-or-that quiz in cream and navy.">
+<meta name="claude:search" content="An interactive photo collage city builder for the 51st Australian Gala. Guests make nine picks between San Francisco and Sydney and watch a surreal harbour city assemble from cut-out photographs, with giant food and animals. They can name the city, swap any pick and save a postcard. A playful this-or-that quiz in cream and navy.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@600&display=swap">
@@ -19,8 +19,8 @@ main{max-width:1240px;margin:auto;padding:20px max(16px,4vw) 40px}
 header{margin-bottom:16px}header h1{font-size:clamp(30px,5vw,50px)}header p{color:var(--soft);font-size:15px;margin-top:4px}
 .stage{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:900px){.stage{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:40px;align-items:center}}
-#scene{border-radius:6px;overflow:hidden}
-.pop>*{animation:pop .55s cubic-bezier(.2,1.4,.4,1);transform-box:fill-box;transform-origin:50% 100%}.fade{animation:fade .6s}
+#scene{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:#f2c6a5;transition:background-color .6s}#scene img,#scene i{position:absolute;display:block}#scene i{background:#f5f0e9;color:#0d1b3e;font:600 clamp(9px,1.25vw,13px)/1.25 "DM Sans",sans-serif;padding:.5em .7em;border-radius:3px;transform:translate(-50%,-50%);text-align:center;width:max-content;max-width:9.5em}
+.pop{animation:pop .55s cubic-bezier(.2,1.3,.4,1);transform-origin:50% 100%}.fade{animation:fade .7s}
 @keyframes pop{from{transform:translateY(24px) scale(.7);opacity:0}}@keyframes fade{from{opacity:0}}
 #bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin-top:10px}#bar i{height:6px;border-radius:3px;background:var(--line)}#bar .s{background:var(--sf)}#bar .y{background:var(--syd)}
 h2{font-size:clamp(24px,3.4vw,34px)}
@@ -28,7 +28,7 @@ h2{font-size:clamp(24px,3.4vw,34px)}
 #cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 10px}
 #cards button{padding:0;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
 #cards button:hover{transform:translateY(-3px);border-color:var(--ink)}
-#cards span{padding:10px 12px 12px;line-height:1.25}#cards b{display:block;font-size:17px}#cards small{font-size:14px;color:var(--soft)}
+#cards img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}#cards em{display:grid;place-items:center;aspect-ratio:3/2;font-style:normal;font-size:14px;color:var(--soft);background:light-dark(#e5ded3,#22315c)}#cards span{padding:10px 12px 12px;line-height:1.25}#cards b{display:block;font-size:17px}#cards small{font-size:14px;color:var(--soft)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .quiet{background:none;border:0;padding:0 6px;text-decoration:underline;text-underline-offset:4px}
 .main{background:var(--ink);color:var(--bg);border:0;border-radius:4px;padding:0 22px;font-weight:600}
@@ -39,10 +39,10 @@ label{font-size:14px;color:var(--soft)}
 #swaps div{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:4px;overflow:hidden}
 #swaps button{border:0;background:var(--card);font-size:14px;line-height:1.2;padding:4px 8px;color:var(--soft)}
 #swaps .s[aria-pressed=true]{background:#b93a26;color:#fff;font-weight:600}#swaps .y[aria-pressed=true]{background:#0f6b80;color:#fff;font-weight:600}
-#msg{font-size:14px;color:var(--soft);min-height:1.5em;margin-top:8px}
+footer{margin-top:32px;font-size:13px;color:var(--soft);max-width:70ch}#msg{font-size:14px;color:var(--soft);min-height:1.5em;margin-top:8px}
 </style></head><body>
 <main>
-<header><h1>Build your ultimate city</h1><p>Ten choices between San Francisco and Sydney. One city that’s all yours.</p></header>
+<header><h1>Build your ultimate city</h1><p>Nine choices between San Francisco and Sydney. One city that’s all yours.</p></header>
 <div class="stage">
 <div><div id="scene"></div><div id="bar" aria-hidden="true"></div></div>
 <section id="play"><p class="step" id="step"></p><h2 id="q" tabindex="-1"></h2><div id="cards"></div>
@@ -50,76 +50,82 @@ label{font-size:14px;color:var(--soft)}
 <section id="done" hidden><label for="name">Your city is called</label><input id="name" maxlength="22" autocomplete="off" spellcheck="false">
 <p id="mix"></p><p id="line"></p><div id="swaps" aria-label="Swap any choice"></div>
 <div class="row"><button class="main" id="save">Save my postcard</button><button class="quiet" id="again">Start again</button></div><p id="msg" role="status"></p></section>
-</div></main>
+</div>
+<footer>Photos on Unsplash by Henrique Felix, Gabriel Tovar, Timo Wielink, Joshua Sortino, Ilse Orsel, Luke White, Jacqueline A. Hernandez, Dominic Kurniawan Suryaputra, James Wainscoat, Gary Runn, Gaby Yerden, Snappr, Maria Klichik, Lisha Riabinina and Yvette Goldberg, and on Pexels by <a href="https://macourtmedia.com" target="_blank" rel="noopener">Macourt Media</a>.</footer></main>
 <script>
 {
-const $=i=>document.getElementById(i),R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
-const rect=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
-const circ=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
-const path=(d,f,s='')=>`<path d="${d}" fill="${f}" ${s}/>`;
-const line=(d,c,w)=>path(d,'none',`stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`);
-const qb=(a,b,c,t)=>(1-t)**2*a+2*t*(1-t)*b+t*t*c;
-
-/* ---------- art, all in one 800 x 600 scene ---------- */
-const cloud=(x,y,s,o)=>`<g opacity="${o}" transform="translate(${x} ${y}) scale(${s})">${path('M-90 20Q-95-8-58-8Q-45-42-8-32Q22-58 50-28Q92-32 95 20Z','#fff')}</g>`;
-const base='<rect width="800" height="600" fill="url(#dawn)"/>';
-const hills=path('M0 350V300Q90 262 200 300T430 306T640 290T800 262V350Z','#9fb0bd')+path('M560 352Q690 285 800 288V352Z','#7d9486');
-const water=rect(0,350,800,125,'url(#sea)')+line('M40 385h60M330 372h50M560 392h70M700 420h50M150 450h70M500 445h40','#ffffff66',3);
-const quay=rect(0,470,800,130,'#e6d6bd')+rect(0,470,800,9,'#fff6e4')+rect(0,479,800,8,'#b99f7a')+line('M0 556H800','#d2bd9b',2);
-
-const goldenGate=()=>{const o='#c8452f',d='#9c3020';
- const tower=x=>rect(x-13,140,9,212,o)+rect(x+4,140,9,212,d)+[150,185,222,258].map(y=>rect(x-13,y,26,8,o)).join('')+rect(x-16,344,32,10,'#8b8378');
- return `<g>${line('M-20 285Q50 250 110 142Q220 400 330 142Q390 250 470 285',o,5)}${R(17,i=>{const t=(i+1)/18;return line(`M${110+220*t} ${qb(142,400,142,t)}V292`,o,1.4)})}${R(7,i=>{const t=(i+1)/8;return line(`M${qb(330,390,470,t)} ${qb(142,250,285,t)}V292`,o,1.4)+line(`M${qb(110,50,-20,t)} ${qb(142,250,285,t)}V292`,o,1.4)})}${rect(-10,288,480,9,o)}${rect(-10,297,480,4,d)}${tower(110)}${tower(330)}</g>`};
-const harbourBridge=()=>{const s='#47586a',T=i=>i/16,X=t=>qb(58,225,392,t),U=t=>qb(238,62,238,t),L=t=>qb(322,96,322,t);
- const pyl=x=>rect(x,222,34,130,'#d8c3a0')+rect(x+22,222,12,130,'#b99f7a')+rect(x-4,216,42,9,'#e9d9bb')+rect(x+11,240,9,22,'#8d7650');
- return `<g>${R(17,i=>line(`M${X(T(i))} ${U(T(i))}V${L(T(i))}`,s,2.5)+(L(T(i))<286?line(`M${X(T(i))} ${L(T(i))}V290`,s,1.5):''))}${R(16,i=>line(i<8?`M${X(T(i))} ${U(T(i))}L${X(T(i+1))} ${L(T(i+1))}`:`M${X(T(i))} ${L(T(i))}L${X(T(i+1))} ${U(T(i+1))}`,s,2))}${line('M58 238Q225 62 392 238',s,7)}${line('M58 322Q225 96 392 322',s,6)}${rect(-10,288,480,11,'#34434f')}${pyl(30)}${pyl(386)}${line('M225 150V118',s,2)}${path('M226 118h24l-6 7 6 7h-24z','#c9a24a')}</g>`};
-const opera=()=>{const sh=(x,w,h,f,b=328)=>path(`M${x} ${b}C${x+w*.02} ${b-h*.62} ${x+w*.5} ${b-h*.95} ${x+w} ${b-h}C${x+w*.8} ${b-h*.6} ${x+w*.74} ${b-h*.25} ${x+w*.78} ${b}Z`,f)+path(`M${x+w} ${b-h}C${x+w*.8} ${b-h*.6} ${x+w*.74} ${b-h*.25} ${x+w*.78} ${b}h${-w*.2}C${x+w*.58} ${b-h*.4} ${x+w*.76} ${b-h*.8} ${x+w} ${b-h}Z`,'#c9cfd6');
- return `<g>${path('M440 352V334L462 324H634L650 334V352Z','#c9ab8a')}${rect(440,340,210,4,'#a98a68')}<g transform="translate(1092 0) scale(-1 1)">${sh(458,46,58,'#efe9de')}</g>${sh(462,62,82,'#fffaf0')}${sh(502,72,122,'#fffdf7')}${sh(550,64,92,'#fffaf0')}</g>`};
-const pyramid=()=>`<g>${rect(458,232,40,120,'#8f9db0')}${rect(486,232,12,120,'#76859a')}${rect(610,214,38,138,'#a5b1c0')}${rect(636,214,12,138,'#8695a8')}${R(5,i=>rect(464,244+i*20,16,8,'#dfe7ee')+rect(616,226+i*22,15,8,'#eef3f7'))}${path('M555 72L504 352H606Z','#f4efe6')}${path('M555 72L606 352H566Z','#cfc7ba')}${path('M534 214l-8 8v130h16zM576 214l8 8v130h-16z','#e2dace')}${R(13,i=>{const y=160+i*14,w=(y-72)*.155;return line(`M${555-w} ${y}h${w*2}`,'#64748b',3)})}${line('M555 72V54','#f4efe6',4)}</g>`;
-const ladies=()=>['#e9b7a2 #c98d76','#a9c4cf #7ea1af','#f0d79a #cfb06a'].map((c,i)=>{const[a,b]=c.split(' '),x=654+i*49;return `<g>${rect(x,262,46,90,a)}${path(`M${x-3} 264L${x+23} 220L${x+49} 264Z`,'#fffaf0')}${path(`M${x+5} 261L${x+23} 230L${x+41} 261Z`,b)}${circ(x+23,250,5,'#fffaf0')}${rect(x+4,272,22,54,'#fffaf0')}${rect(x+7,276,16,18,'#33507a')}${rect(x+7,302,16,18,'#33507a')}${rect(x+31,276,10,18,'#33507a')}${rect(x+30,316,12,36,'#7a2f22')}${path(`M${x+28} 352h16v-7h-16z`,'#fffaf0')}</g>`}).join('');
-const terraces=()=>['#f3e6d2','#c9775b','#dfe5df'].map((a,i)=>{const x=654+i*49;return `<g>${rect(x,250,47,102,a)}${rect(x-2,240,51,12,'#fffaf0')}${path(`M${x+10} 241Q${x+23} 222 ${x+37} 241Z`,'#fffaf0')}${rect(x+1,254,45,6,'#6f8a80')}${rect(x+7,264,13,28,'#2c4a55')}${rect(x+27,264,13,28,'#2c4a55')}${rect(x,298,47,5,'#54706a')}${R(8,k=>line(`M${x+3+k*6} 280v18`,'#1f3a36',1.6)+circ(x+3+k*6,287,2.2,'#1f3a36'))}${line(`M${x} 280h47`,'#1f3a36',2.5)}${R(5,k=>path(`M${x+k*9.4} 303q4.7 9 9.4 0z`,'#1f3a36'))}${rect(x+6,316,16,24,'#2c4a55')}${rect(x+29,314,12,38,'#16324a')}</g>`}).join('');
-const cable=()=>`<g>${line('M20 552H290','#8d7650',3)}${rect(62,524,180,18,'#7a2f22',3)}${rect(56,440,192,12,'#f0e2c4',6)}${rect(84,430,136,12,'#8c2f24',5)}${[68,100,132,164,196,228].map(x=>rect(x,452,7,50,'#c9a24a')).join('')}${rect(107,454,25,46,'#dff0f5')}${rect(139,454,25,46,'#dff0f5')}${rect(171,454,25,46,'#dff0f5')}${rect(60,498,184,28,'#a93a2a',3)}${rect(60,508,184,5,'#e2bd63')}${circ(98,543,11,'#2b2b33')}${circ(206,543,11,'#2b2b33')}${circ(98,543,4,'#c9a24a')}${circ(206,543,4,'#c9a24a')}${[78,222].map(x=>circ(x,478,8,'#e0a988')+rect(x-8,486,16,16,'#0d1b3e',5)).join('')}</g>`;
-const ferry=()=>`<g>${path('M70 412H292L272 446H92Z','#1d5c3c')}${path('M70 412H292L288 419H74Z','#f3d98b')}${rect(92,384,178,28,'#f3d98b',4)}${rect(112,360,138,25,'#f8e7b4',4)}${rect(86,380,190,6,'#1d5c3c',2)}${rect(106,356,150,6,'#1d5c3c',2)}${R(8,i=>rect(101+i*21,391,13,13,'#27455a',2))}${R(6,i=>rect(120+i*21,366,13,12,'#27455a',2))}${rect(168,334,26,23,'#1d5c3c')}${rect(168,340,26,6,'#f3d98b')}${line('M62 450q14 8 28 0t28 0 28 0 28 0 28 0 28 0 28 0','#ffffffcc',4)}</g>`;
-const seal=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s} ${Math.abs(s)})">${path('M-46 0Q-40-22-8-24Q8-28 10-50Q12-70 32-68Q44-66 48-57Q46-50 34-50Q34-24 26 0Z',c)}${path('M-46 0q-16-10-18-16 12 0 24 8zM14-8l14 14h-20z',c)}${circ(33,-60,2.6,'#fff')}${circ(33.6,-60,1.5,'#111')}${line('M40-54l12 2M40-52l10 6','#e9dccb',1.2)}</g>`;
-const lions=()=>`<g>${rect(318,444,160,14,'#8d6f4c',3)}${rect(318,444,160,4,'#b28f66',2)}${seal(362,445,.9,'#7a5a45')}${seal(446,445,-.72,'#5e4434')}</g>`;
-const parrot=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s} ${Math.abs(s)})">${path('M-10 10L-30 44L-8 34Z','#e6e3da')}${path('M-22 6Q-24-26 2-34Q22-30 18 0Q14 30-6 32Q-20 26-22 6Z','#fff')}${path('M-20 0Q-14 26-8 34Q-26 24-24 0Z','#d9d6cc')}${circ(8,-40,15,'#fff')}${path('M2-52Q-8-72-26-74Q-16-64-12-52Q-18-58-26-58Q-14-46-4-44Z','#f2c230')}${path('M20-46q14 2 9 17q-3-7-11-7z','#33343c')}${circ(12,-43,2.6,'#111')}${line('M-4 32v7M4 31v8','#555',3)}</g>`;
-const cockies=()=>`<g>${rect(336,434,14,46,'#5b4a38',3)}${rect(446,434,14,46,'#5b4a38',3)}${rect(322,428,152,9,'#7a634a',4)}${parrot(366,390,.95)}${parrot(432,393,-.88)}</g>`;
-const stall=(a,sign,top)=>`<g>${rect(506,470,6,90,'#7a634a')}${rect(622,470,6,90,'#7a634a')}${rect(500,512,134,48,'#fffaf0',3)}${rect(500,512,134,7,a,2)}${R(7,i=>path(`M${497+i*20} 458h20v22q-10 10-20 0z`,i%2?'#fffaf0':a))}${rect(495,452,144,8,a,3)}<text x="567" y="546" font-family="DM Sans,Arial,sans-serif" font-weight="700" font-size="19" text-anchor="middle" fill="#0d1b3e">${sign}</text>${top}</g>`;
-const burrito=()=>stall('#c8452f','Burritos',`<g transform="rotate(-16 567 422)">${rect(520,398,96,42,'#e8c48f',21)}${circ(604,419,18,'#f3dcb0')}${circ(601,411,5,'#4f8a3d')}${circ(610,419,5,'#b93a26')}${circ(600,425,5,'#5a3524')}${path('M520 419a21 21 0 0 1 21-21h22q-10 20 0 42h-22a21 21 0 0 1-21-21z','#cfd6dc')}${line('M534 404l14 28M546 400l12 34','#aab4bd',2)}</g>`);
-const banhmi=()=>stall('#0f6b80','Bánh mì',`<g transform="rotate(-9 567 418)">${path('M500 424Q500 448 526 448H608Q636 448 636 424Z','#c98a3f')}${path('M500 424h136q0 6-3 10H503q-3-4-3-10z','#f6e3bd')}${path('M498 424q8-12 17-3 8-11 17-1 9-11 18 0 8-10 17 0 9-11 18 0 8-10 17 0 9-11 18 0 9-9 18 1l3 4z','#4f8a3d')}${line('M508 419l22-5M540 420l24-6M574 419l22-5M606 420l20-4','#f08a2c',5)}${line('M520 422l20 2M556 423l18-3M592 423l20 1','#fff6e4',4)}${circ(550,414,5,'#b93a26')}${circ(603,414,5,'#b93a26')}${rect(512,425,112,6,'#a8584a',3)}${path('M498 414Q500 380 534 378H602Q636 380 638 414Q568 404 498 414Z','#dc9f50')}${path('M510 398Q518 385 538 384H598Q612 385 620 391Q560 386 510 398Z','#efc07a')}${line('M538 387l10 13M564 385l10 14M590 385l10 14','#b5762f',3)}${path('M494 408L548 402L540 454H512Q494 450 494 424Z','#fffdf7')}${line('M503 416l36-4M503 427l35-3M506 438l31-2','#0f6b80',2)}</g>`);
-const table=t=>`<ellipse cx="368" cy="590" rx="50" ry="6" fill="#c7b08a"/>${rect(364,540,8,48,'#7a634a')}${rect(342,584,52,6,'#7a634a',3)}${rect(306,532,124,10,'#fffaf0',5)}${rect(306,538,124,5,'#d2bd9b',2)}${t}`;
-const brunch=()=>`<g>${table(`${path('M318 527h50q-4 6-12 6h-26q-8 0-12-6z','#a9c4cf')}${[519,511,503].map((y,i)=>rect(323+i%2,y,40,8,i%2?'#d99a4e':'#e8b568',4)).join('')}${path('M328 505q0-6 15-6t16 6q-1 8-5 8t-4-5q-3 9-7 9t-5-9z','#9a4f20')}${rect(337,494,12,7,'#ffe9a0',2)}${[385,410].map(x=>path(`M${x-7} 488h14l-2 26q-5 6-10 0z`,'#ffffffcc')+path(`M${x-6.4} 495h12.8l-1.6 18q-5 5-9.6 0z`,'#f59a23')+rect(x-1,516,2,14,'#ffffffdd')+rect(x-6,529,12,3,'#ffffffdd',1)+circ(x+6,488,5,'#f7b23b')).join('')}`)}${line('M440 588V548H480V588M480 548V500','#7a634a',5)}${line('M458 545H440V584','#0d1b3e',13)}${rect(446,497,28,52,'#c8452f',11)}${line('M452 510L434 524L424 512','#e0a988',7)}${circ(459,480,14,'#e0a988')}${path('M445 478Q444 462 460 462Q478 463 475 484Q470 472 445 478Z','#5a3524')}${rect(444,478,12,7,'#0d1b3e',3)}${line('M455 480h14','#0d1b3e',2)}</g>`;
-const workout=()=>`<g>${table(`${path('M312 527h58q-4 6-12 6h-34q-8 0-12-6z','#fffdf7')}${path('M316 526l4-13q22-7 44 0l3 13z','#c98a3f')}${path('M319 515q3-9 12-6 10-6 18 0 12-4 16 6-22 5-46 0z','#7fae45')}${circ(332,510,3,'#fffaf0')}${circ(344,508,3,'#fffaf0')}${circ(355,511,3,'#c8452f')}${path('M408 511q15-1 12 9t-18 7','none','stroke="#fffdf7" stroke-width="4"')}${path('M382 508h28q0 24-10 25h-8q-10-1-10-25z','#fffdf7')}<ellipse cx="396" cy="508" rx="14" ry="4" fill="#a9713f"/>${line('M391 500q-3-5 0-9M400 500q-3-5 0-9','#fffffff0',2.5)}`)}<ellipse cx="462" cy="592" rx="30" ry="4" fill="#c7b08a"/>${line('M462 540L444 562L452 586','#c98f70',9)}${line('M464 540L482 558L498 550','#e0a988',9)}${line('M449 588h12M499 545l4 11','#c8452f',7)}${path('M452 530h23l12 17-13 8-10-10-12 12-11-9z','#0d1b3e')}${line('M462 504L443 514L436 500','#c98f70',7)}${path('M453 498q12-6 22 1l1 36h-25z','#0f6b80')}${line('M469 504L484 520L497 508','#e0a988',7)}${circ(461,480,13,'#e0a988')}${path('M448 479q0-14 14-14 13 1 13 15l10 8-15-4q-2-7-22-5z','#5a3524')}${line('M449 476q12-4 25-1','#f2c230',4)}</g>`;
-const HILL='M556 352Q684 172 820 146V352Z';
-const vines=(h,v,d)=>path(HILL,h)+`<g clip-path="url(#hill)">${R(17,i=>`<path d="M${640+i*15} 120Q${600+i*20} 230 ${520+i*27} 360" fill="none" stroke="${i%2?v:d}" stroke-width="6" stroke-dasharray="7 2.5" stroke-linecap="round"/>`)}</g>`;
-const napa=()=>`<g>${vines('#d9bd72','#5f8a3c','#4a7330')}${path('M738 172L764 150L790 172Z','#7a2f22')}${rect(742,171,44,28,'#e6d3ae')}${rect(772,171,14,28,'#cbb489')}${path('M757 199v-13a7 7 0 0 1 14 0v13z','#5a3524')}${rect(746,177,7,8,'#33507a')}${rect(775,177,7,8,'#33507a')}</g><g>${path('M668 122C640 122 636 152 659 178H677C700 152 696 122 668 122Z','#c8452f')}${path('M668 122C654 122 652 152 664 178H672C684 152 682 122 668 122Z','#f2c230')}${line('M660 179l3 9M676 179l-3 9','#7a634a',1.5)}${rect(662,188,12,9,'#7a634a',2)}</g>`;
-const roo=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k} ${Math.abs(k)})">${line('M-9 -5Q-24 0-32 -3','#8a5634',5)}${path('M-14 0Q-20-20-4-26Q4-32 6-42L14-40Q16-26 9-16Q6-8 6-3H16V0H-2Q-4-6-8 0Z','#a86a40')}${path('M4-42Q5-51 13-50L23-45Q23-41 17-40L8-38Z','#a86a40')}${path('M6-48L3-60Q9-59 11-49ZM11-49L11-61Q16-58 15-48Z','#8a5634')}${circ(14,-46,1.3,'#111')}${line('M9-26l9 4','#8a5634',3)}</g>`;
-const hunter=()=>`<g>${path('M570 352V250Q610 214 650 204L684 172L712 178L748 138L776 146L800 126V352Z','#7f9bb8')}${vines('#9db866','#4f7f3a','#3f6a30')}${path('M690 206l8-14h38l8 14z','#c3ccd4')}${rect(696,205,42,20,'#f3e6d2')}${rect(711,209,9,16,'#5a3524')}${path('M688 206h58v4h-58z','#8b98a4')}${roo(768,182,.72)}${roo(664,236,-.62)}</g>`;
-const garage=()=>`<g>${path('M660 480L722 446L784 480Z','#5b6b86')}${rect(666,478,112,84,'#d8dfe8')}${rect(680,494,84,68,'#ffe7a3')}${rect(680,488,84,10,'#8593a8')}${R(3,i=>line(`M680 ${490+i*3}h84`,'#6d7b91',1))}${path('M722 502q16 14 14 42h-28q-2-28 14-42z','#fffdf7')}${path('M722 502q9 8 12 18h-24q3-10 12-18z','#c8452f')}${path('M708 532l-10 18h12zM736 532l10 18h-12z','#c8452f')}${circ(722,529,5,'#0f6b80')}${rect(752,540,10,22,'#0d1b3e',3)}${circ(757,534,6,'#e0a988')}${rect(686,546,14,16,'#a98a68')}</g>`;
-const surf=()=>`<g><ellipse cx="722" cy="564" rx="62" ry="8" fill="#c7b08a"/>${line('M716 560L704 440','#fffaf0',5)}${path('M650 462Q664 404 706 416Q752 408 766 450Q738 444 727 454Q706 446 690 458Q668 452 650 462Z','#f2c230')}${path('M690 458Q688 430 706 416Q722 430 727 454Q706 446 690 458Z','#fffaf0')}<g transform="rotate(8 760 505)"><ellipse cx="760" cy="506" rx="14" ry="58" fill="#0f6b80"/>${rect(757,450,5,112,'#fffaf0')}</g>${rect(664,552,58,11,'#c8452f',3)}${rect(676,552,8,11,'#fffaf0')}${rect(700,552,8,11,'#fffaf0')}${circ(742,554,9,'#fffaf0')}</g>`;
-
+const $=i=>document.getElementById(i);
+/* Each picture's place in a 1760 x 1320 scene: x, y, width, height. A name ending _gg is its place when the Golden Gate is chosen, and _op when the Opera House takes the right-hand shore. */
+const AT={"hb": [0, 433, 1760, 887],
+ "gg": [0, 23, 1760, 1297],
+ "none": [0, 900, 1760, 420],
+ "pyramid": [1444, 163, 187, 647],
+ "pyramid_gg": [1090, 210, 201, 560],
+ "ladies": [1224, 668, 537, 332],
+ "ladies_gg": [1224, 702, 537, 332],
+ "ferry": [328, 782, 725, 263],
+ "ferry_gg": [468, 855, 624, 226],
+ "cable": [269, 366, 320, 216],
+ "cable_gg": [368, 527, 262, 182],
+ "mimosa": [563, 639, 271, 592],
+ "burrito": [40, 924, 545, 454],
+ "sealion": [969, 692, 480, 630],
+ "ibis": [913, 739, 847, 583],
+ "fogsky": [0, 0, 1760, 1320],
+ "mist": [0, 0, 1760, 1320],
+ "avo": [519, 820, 382, 450],
+ "opera": [1084, 693, 687, 304],
+ "opera_gg": [1084, 715, 687, 304],
+ "ladies_op": [-22, 680, 537, 332],
+ "ladies_op_gg": [338, 730, 473, 292],
+ "corner": [1386, 543, 402, 457],
+ "corner_gg": [1386, 577, 402, 457],
+ "corner_op": [20, 555, 402, 457],
+ "corner_op_gg": [380, 629, 346, 393],
+ "banhmi": [-5, 845, 599, 498],
+ "napa": [0, 877, 1760, 443],
+ "hunter": [0, 500, 1760, 820]};
+/* img: cut-out photo in the scene, card: picture on the choice, tag: where a missing photo's label goes */
 const rounds=[
- {k:'sky',q:'First, choose your weather',c:[60,20,540,360],s:['Karl the Fog','Bring a layer. Always bring a layer.',()=>rect(0,0,800,360,'url(#mist)'),()=>`<g>${cloud(120,322,1.7,.93)}${cloud(330,336,1.5,.88)}${cloud(540,318,1.6,.8)}${cloud(740,330,1.4,.85)}${cloud(430,150,.9,.5)}</g>`],
-  y:['Harbour sunshine','Slip, slop, slap and stay out all day.',()=>rect(0,0,800,360,'url(#blue)')+circ(440,92,70,'#ffe9a055')+circ(440,92,46,'#ffdc6b'),()=>cloud(690,110,.6,.9)]},
- {k:'bridge',q:'Now, a bridge to brag about',c:[0,60,450,300],s:['Golden Gate Bridge','Painted International Orange.',goldenGate],y:['Harbour Bridge','Locals call it the Coathanger.',harbourBridge]},
- {k:'land',q:'A landmark for the postcard',c:[322,46,465,310],s:['Transamerica Pyramid','The point of the whole skyline.',pyramid],y:['Opera House','Sails up in every season.',opera]},
- {k:'home',q:'Where will everyone live?',c:[575,208,225,150],s:['Painted Ladies','Victorian charm in full colour.',ladies],y:['Paddington terraces','Iron lace and a front gate that squeaks.',terraces]},
- {k:'go',q:'How will you get around?',s:['Cable car','Hang on tight around the corner.',cable,,[30,410,240,160]],y:['Harbour ferry','The best commute on the water.',ferry,,[60,318,240,160]]},
- {k:'wake',q:'What gets you out of bed?',c:[290,452,222,148],s:['Bottomless brunch','Closer to midday. The hills are the workout.',brunch],y:['Early morning workout','Followed by a flat white and avo toast.',workout]},
- {k:'loc',q:'Which noisy locals move in?',c:[285,310,228,152],s:['Sea lions','First in line for the best spot on the pier.',lions],y:['Cockatoos','Nothing on your balcony is safe.',cockies]},
- {k:'food',q:'What’s worth the queue?',c:[417,370,300,200],s:['Mission burrito','Two hands. No regrets.',burrito],y:['Marrickville bánh\u00a0mì','Crunchy roll, extra chilli, no sharing.',banhmi]},
- {k:'eve',q:'How does the workday end?',c:[542,402,258,172],s:['Building in the garage','It’s nearly ready to launch.',garage],y:['Straight to the beach','The meeting can wait. The surf can’t.',surf]},
- {k:'wine',q:'Where do you escape for the weekend?',c:[572,116,228,152],s:['Napa Valley','Big Cabernet and a balloon at sunrise.',napa],y:['Hunter Valley','Crisp Semillon and kangaroos in the vines.',hunter]}];
-const N=['Sydney Proper','Sydney by the Bay','Bondi Heights','Port Karl','Sydcisco','Two Harbors','San Frydney','Golden Coogee','San Franbondi','Fog City Beach','San Francisco Proper'];
-const L=['You didn’t blend two cities. You booked a flight home.','A harbour city with one very San Francisco secret.','Sunny side up, with a little fog in the forecast.','Sydney at heart, with a San Francisco streak.','Leaning Sydney, with one foot in the Bay.','A perfect split. Two harbors, one horizon.','San Francisco at heart, with sand in its shoes.','A Bay Area classic that knows its way around a beach.','San Francisco, with a standing booking in Sydney.','San Francisco through and through, with one Aussie accent.','You know what you love, and it’s seven miles by seven.'];
+ {k:'sky',q:'First, choose your weather',s:{n:'Karl the Fog',t:'Bring a layer. Always bring a layer.',card:'fog'},y:{n:'Harbour sunshine',t:'Slip, slop, slap and stay out all day.',card:'sun'}},
+ {k:'bridge',q:'Now, a bridge to brag about',s:{n:'Golden Gate Bridge',t:'Painted International Orange.',img:'gg',card:'gg'},y:{n:'Harbour Bridge',t:'Locals call it the Coathanger.',img:'hb',card:'hb'}},
+ {k:'land',q:'A landmark for the postcard',s:{n:'Transamerica Pyramid',t:'The point of the whole skyline.',img:'pyramid',card:'pyramid'},y:{n:'Opera House',t:'Sails up in every season.',img:'opera',card:'opera'}},
+ {k:'home',q:'Where will everyone live?',s:{n:'Painted Ladies',t:'Victorian charm in full colour.',img:'ladies',card:'ladies'},y:{n:'Corner terrace',t:'Iron lace up top, bougainvillea out front.',img:'corner',card:'corner'}},
+ {k:'go',q:'How will you get around?',s:{n:'Cable car',t:'Give it a hill. Any hill.',img:'cable',card:'cable'},y:{n:'Manly ferry',t:'The best commute on the water.',img:'ferry',card:'ferry'}},
+ {k:'wake',q:'What gets you out of bed?',s:{n:'Bottomless brunch',t:'Closer to midday. The hills are the workout.',img:'mimosa',card:'brunch'},y:{n:'Avo toast',t:'Earned by an early morning workout. Flat white on the side.',img:'avo',card:'avo'}},
+ {k:'loc',q:'Which cheeky locals move in?',s:{n:'Sea lions',t:'You’ll hear them before you see them.',img:'sealion',card:'sealion'},y:{n:'Ibis',t:'Bin chicken to its friends. Guard your lunch.',img:'ibis',card:'ibis'}},
+ {k:'food',q:'What’s worth the queue?',s:{n:'Mission burrito',t:'Two hands. No regrets.',img:'burrito',card:'burrito'},y:{n:'Marrickville bánh\u00a0mì',t:'Crunchy roll, extra chilli, no sharing.',img:'banhmi',card:'banhmi'}},
+ {k:'wine',q:'Where do you escape for the weekend?',s:{n:'Napa Valley',t:'Big Cabernet and a very long lunch.',img:'napa',card:'napa'},y:{n:'Hunter Valley',t:'Crisp Semillon and kangaroos in the vines.',img:'hunter',card:'hunter'}}];
+const N=['Sydney Proper','Sydney by the Bay','Bondi Heights','Port Karl','Sydcisco','San Frydney','Golden Coogee','San Franbondi','Fog City Beach','San Francisco Proper'];
+const L=['You didn’t blend two cities. You booked a flight home.','A harbour city with one very San Francisco secret.','Sunny side up, with a little fog in the forecast.','Sydney at heart, with a San Francisco streak.','Leaning Sydney, with one foot in the Bay.','San Francisco at heart, with sand in its shoes.','A Bay Area classic that knows its way around a beach.','San Francisco, with a standing booking in Sydney.','San Francisco through and through, with one Aussie accent.','You know what you love, and it’s seven miles by seven.'];
 const T=rounds.length;
 
-/* ---------- scene ---------- */
-const g=(a,b,id)=>`<linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
-$('scene').innerHTML=`<svg id="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Your city so far"><defs>${g('#b7c6d8','#f6e2cf','dawn')}${g('#8fa3b3','#f0ddd2','mist')}${g('#2f8fcb','#d3eef6','blue')}${g('#4d93a8','#1c5675','sea')}<clipPath id="hill"><path d="${HILL}"/></clipPath></defs>${base}<g id="sky"></g>${hills}<g id="bridge"></g><g id="wine"></g><g id="land"></g><g id="sky2"></g><g id="home"></g>${water}${quay}<g id="go"></g><g id="loc"></g><g id="food"></g><g id="eve"></g><g id="wake"></g></svg>`;
-const get=(r,v)=>r[v];
-const draw=(i,anim)=>{const r=rounds[i],v=picks[i],e=$(r.k);e.innerHTML=v?get(r,v)[2]():'';e.setAttribute('class',anim?(r.k=='sky'?'fade':'pop'):'');if(r.k=='sky')$('sky2').innerHTML=v?r[v][3]():''};
-const card=(r,v)=>{const a=r[v],c=a[4]||r.c,sky=r.k=='sky';return `<button data-v="${v}"><svg viewBox="${c.join(' ')}" preserveAspectRatio="xMidYMid slice" style="aspect-ratio:3/2" aria-hidden="true">${base}${sky?a[2]():''}${hills}${sky?a[3]():''}${water}${quay}${sky?'':a[2]()}</svg><span><b>${a[0]}</b><small>${a[1]}</small></span></button>`};
+/* ---------- scene: back to front ---------- */
+const ORDER=['sky','land','bridge','home','go','mist','wine','wake','loc','food'];
+const at4=n=>{const op=picks[2]=='y'&&AT[n+'_op']?n+'_op':n;const b=AT[picks[1]=='s'&&AT[op+'_gg']?op+'_gg':op];
+/* With the Opera House and the Harbour Bridge, the home steps right to make room for the kangaroo. */
+return op==n+'_op'&&picks[1]=='y'&&picks[8]=='y'?[b[0]+225,...b.slice(1)]:b};
+/* The Pyramid stands behind the skyline; the Opera House sits in front of it. */
+const order=()=>picks[2]=='y'?['sky','bridge','land',...ORDER.slice(3)]:ORDER;
+const layers=()=>order().map(k=>{
+ const i=rounds.findIndex(r=>r.k==(k=='mist'?'sky':k)),p=picks[i];
+ if(k=='sky')return p=='s'&&{k,src:'fogsky.jpg',b:AT.fogsky};
+ if(k=='mist')return p=='s'&&{k,src:'mist.webp',b:AT.mist};
+ if(k=='bridge'){const n=p?rounds[i][p].img:'none';return {k,src:n+'.webp',b:AT[n]}}
+ if(!p)return;const o=rounds[i][p];
+ if(!o.img)return {k,tag:o.n,b:o.tag};
+ const n=k=='go'&&o.img=='cable'&&picks[1]=='s'?'cable_gg':o.img;return {k,src:n+'.webp',b:at4(o.img)}}).filter(Boolean);
+const skyColour=()=>picks[0]=='y'?'#7fc1e4':picks[0]=='s'?'#c3c9cc':'#f2c6a5';
+const pc=(v,t)=>(v/t*100).toFixed(3)+'%';
+const draw=pop=>{const s=$('scene');s.style.backgroundColor=skyColour();const old={};[...s.children].forEach(e=>old[e.dataset.k]=e);
+ layers().forEach((l,n)=>{const id=l.src||l.tag;let e=old[l.k];
+  if(!e||e.dataset.id!=id){e=document.createElement(l.src?'img':'i');e.dataset.k=l.k;e.dataset.id=id;if(l.src){e.alt='';e.src='img/'+l.src}else e.textContent=l.tag+' photo to come';
+   if(pop)e.className=['sky','mist','bridge'].includes(l.k)?'fade':l.src?'pop':'fade'}
+  e.style.left=pc(l.b[0],1760);e.style.top=pc(l.b[1],1320);if(l.src){e.style.width=pc(l.b[2],1760);e.style.height=pc(l.b[3],1320)}
+  if(old[l.k]&&old[l.k]!=e)old[l.k].remove();delete old[l.k];e.onanimationend=()=>e.className='';if(s.children[n]!=e)s.insertBefore(e,s.children[n]||null)});
+ Object.values(old).forEach(e=>e.remove());
+ s.setAttribute('role','img');s.setAttribute('aria-label','Your city so far: '+(rounds.map((r,i)=>picks[i]&&r[picks[i]].n).filter(Boolean).join(', ')||'an empty harbour'))};
+const card=(r,v)=>{const o=r[v];return `<button data-v="${v}">${o.card?`<img src="img/t_${o.card}.jpg" alt="">`:'<em>Photo to come</em>'}<span><b>${o.n}</b><small>${o.t}</small></span></button>`};
 
 /* ---------- state ---------- */
 let picks=Array(T).fill(''),at=0,name='';
@@ -132,24 +138,23 @@ const ui=focus=>{
  $('bar').innerHTML=picks.map(p=>`<i class="${p}"></i>`).join('');
  if(!end){const r=rounds[at];$('step').textContent=`${at+1} of ${T}`;$('q').textContent=r.q;$('cards').innerHTML=card(r,'s')+card(r,'y');$('back').hidden=!at;if(focus)$('q').focus({preventScroll:true})}
  else{$('name').value=cityName();$('mix').textContent=mix();$('line').textContent=L[count()];
-  $('swaps').innerHTML=rounds.map((r,i)=>`<div>${['s','y'].map(v=>`<button class="${v}" data-i="${i}" data-v="${v}" aria-pressed="${picks[i]==v}">${r[v][0]}</button>`).join('')}</div>`).join('')}
+  $('swaps').innerHTML=rounds.map((r,i)=>`<div>${['s','y'].map(v=>`<button class="${v}" data-i="${i}" data-v="${v}" aria-pressed="${picks[i]==v}">${r[v].n}</button>`).join('')}</div>`).join('')}
  keep()};
-const all=a=>rounds.forEach((_,i)=>draw(i,a));
-$('cards').onclick=e=>{const b=e.target.closest('button');if(!b)return;picks[at]=b.dataset.v;draw(at,1);at=picks.indexOf('');if(at<0)at=T;ui(1);if(at>=T)$('scene').scrollIntoView({block:'nearest'})};
-$('back').onclick=()=>{at--;picks[at]='';draw(at);ui(1)};
-$('lucky').onclick=()=>{picks=picks.map((p,i)=>p||(Math.random()<.5?'s':'y'));at=T;all(1);ui()};
-$('swaps').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{i,v}=b.dataset;if(picks[i]==v)return;picks[i]=v;draw(+i,1);ui();$('swaps').querySelector(`[data-i="${i}"][data-v="${v}"]`).focus({preventScroll:true});$('msg').textContent=''};
+$('cards').onclick=e=>{const b=e.target.closest('button');if(!b)return;picks[at]=b.dataset.v;draw(1);at=picks.indexOf('');if(at<0)at=T;ui(1);if(at>=T)scrollTo({top:0,behavior:'smooth'})};
+$('back').onclick=()=>{at--;picks[at]='';draw();ui(1)};
+$('lucky').onclick=()=>{picks=picks.map((p,i)=>p||(Math.random()<.5?'s':'y'));at=T;draw(1);ui()};
+$('swaps').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{i,v}=b.dataset;if(picks[i]==v)return;picks[i]=v;draw(1);ui();$('swaps').querySelector(`[data-i="${i}"][data-v="${v}"]`).focus({preventScroll:true});$('msg').textContent=''};
 $('name').oninput=e=>{name=e.target.value;keep()};$('name').onblur=()=>$('name').value=cityName();
-$('again').onclick=()=>{picks=Array(T).fill('');at=0;name='';$('msg').textContent='';all();ui(1);scrollTo({top:0})};
+$('again').onclick=()=>{picks=Array(T).fill('');at=0;name='';$('msg').textContent='';draw();ui(1);scrollTo({top:0})};
 
 /* ---------- postcard ---------- */
 const fit=(x,t,w,s,f)=>{do x.font=`${f[0]} ${s}px ${f[1]}`;while(x.measureText(t).width>w&&(s-=4)>30)};
 const postcard=async()=>{
  try{await Promise.all([document.fonts.load('700 90px "DM Sans"'),document.fonts.load('600 60px Caveat')])}catch{}
- const s=$('art').cloneNode(true);s.setAttribute('width',1200);s.setAttribute('height',900);
- const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(s));await im.decode();
- const c=document.createElement('canvas');c.width=1200;c.height=1300;const x=c.getContext('2d');
- x.fillStyle='#f5f0e9';x.fillRect(0,0,1200,1300);x.drawImage(im,40,40,1120,840);
+ const c=document.createElement('canvas');c.width=1200;c.height=1300;const x=c.getContext('2d'),K=1120/1760;
+ x.fillStyle='#f5f0e9';x.fillRect(0,0,1200,1300);x.save();x.beginPath();x.rect(40,40,1120,840);x.clip();x.fillStyle=skyColour();x.fillRect(40,40,1120,840);
+ for(const l of layers()){if(!l.src)continue;const im=await createImageBitmap(await(await fetch('img/'+l.src)).blob());x.drawImage(im,40+l.b[0]*K,40+l.b[1]*K,l.b[2]*K,l.b[3]*K)}
+ x.restore();
  x.fillStyle='#b93a26';x.font='600 60px Caveat, cursive';x.fillText('Greetings from',44,966);
  x.fillStyle='#0d1b3e';fit(x,cityName(),1110,116,['700','"DM Sans", sans-serif']);x.fillText(cityName(),40,1076);
  x.font='500 36px "DM Sans", sans-serif';x.fillText(mix(),44,1146);
@@ -164,9 +169,9 @@ $('save').onclick=async()=>{const m=$('msg');m.textContent='Making your postcard
 
 /* ---------- start ---------- */
 const start=d=>{let s=d?.picks?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
- if(Array.isArray(s?.picks)&&s.picks.length==8)s.picks.splice(5,0,'');
- if(Array.isArray(s?.picks)&&s.picks.length==9)s.picks.push('');
- if(Array.isArray(s?.picks)&&s.picks.length==T&&s.picks.every(p=>['','s','y'].includes(p))){picks=s.picks;at=picks.indexOf('');if(at<0)at=T;name=String(s.name||'').slice(0,22)}all();ui()};
+ if(Array.isArray(s?.picks)&&s.picks.length==10)s.picks.splice(8,1);
+ if(Array.isArray(s?.picks)&&s.picks.length==T&&s.picks.every(p=>['','s','y'].includes(p))){picks=s.picks;at=picks.indexOf('');if(at<0)at=T;name=String(s.name||'').slice(0,22)}draw();ui()};
+[...new Set([...Object.keys(AT).filter(n=>!/_gg$|_op$|sky/.test(n)),'cable_gg'])].forEach(n=>new Image().src='img/'+n+'.webp');
 window.claude?.hot?.snapshot?.(state);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
