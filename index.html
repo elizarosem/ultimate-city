@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Build your ultimate city</title>
-<meta name="claude:search" content="An interactive photo collage city builder for the 51st Australian Gala. Guests make nine picks between San Francisco and Sydney and watch a surreal harbour city assemble from cut-out photographs, with giant food and animals. They can name the city, swap any pick and save a postcard. A playful this-or-that quiz in cream and navy.">
+<meta name="claude:search" content="An interactive photo collage city builder for the 51st Australian Gala. Guests make ten picks between San Francisco and Sydney and watch a surreal harbour city assemble from cut-out photographs, with giant food and animals. They can name the city, swap any pick and save a postcard. A playful this-or-that quiz in cream and navy.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@600&display=swap">
@@ -42,7 +42,7 @@ label{font-size:14px;color:var(--soft)}
 footer{margin-top:32px;font-size:13px;color:var(--soft);max-width:70ch}#msg{font-size:14px;color:var(--soft);min-height:1.5em;margin-top:8px}
 </style></head><body>
 <main>
-<header><h1>Build your ultimate city</h1><p>Nine choices between San Francisco and Sydney. One city that’s all yours.</p></header>
+<header><h1>Build your ultimate city</h1><p>Ten choices between San Francisco and Sydney. One city that’s all yours.</p></header>
 <div class="stage">
 <div><div id="scene"></div><div id="bar" aria-hidden="true"></div></div>
 <section id="play"><p class="step" id="step"></p><h2 id="q" tabindex="-1"></h2><div id="cards"></div>
@@ -51,10 +51,10 @@ footer{margin-top:32px;font-size:13px;color:var(--soft);max-width:70ch}#msg{font
 <p id="mix"></p><p id="line"></p><div id="swaps" aria-label="Swap any choice"></div>
 <div class="row"><button class="main" id="save">Save my postcard</button><button class="quiet" id="again">Start again</button></div><p id="msg" role="status"></p></section>
 </div>
-<footer>Photos on Unsplash by Henrique Felix, Gabriel Tovar, Timo Wielink, Joshua Sortino, Ilse Orsel, Luke White, Jacqueline A. Hernandez, Dominic Kurniawan Suryaputra, James Wainscoat, Gary Runn, Gaby Yerden, Snappr, Maria Klichik, Lisha Riabinina, Yvette Goldberg, Federico Bottos and CHUTTERSNAP, and on Pexels by <a href="https://macourtmedia.com" target="_blank" rel="noopener">Macourt Media</a>.</footer></main>
+<footer id="credits" hidden>Photos on Unsplash by Henrique Felix, Gabriel Tovar, Timo Wielink, Joshua Sortino, Ilse Orsel, Luke White, Jacqueline A. Hernandez, Dominic Kurniawan Suryaputra, James Wainscoat, Gary Runn, Gaby Yerden, Snappr, Maria Klichik, Lisha Riabinina, Yvette Goldberg, Federico Bottos, CHUTTERSNAP, Angie Baongoc, Patrick Hodskins and Vida Huang, and on Pexels by <a href="https://macourtmedia.com" target="_blank" rel="noopener">Macourt Media</a>.</footer></main>
 <script>
 {
-const $=i=>document.getElementById(i);
+const $=i=>document.getElementById(i),V='?v=3';
 /* Each picture's place in a 1760 x 1320 scene: x, y, width, height. A name ending _gg is its place when the Golden Gate is chosen, and _op when the Opera House takes the right-hand shore. */
 const AT={"hb": [0, 433, 1760, 887],
  "gg": [0, 23, 1760, 1297],
@@ -78,34 +78,40 @@ const AT={"hb": [0, 433, 1760, 887],
  "opera_gg": [1084, 715, 687, 304],
  "ladies_op": [-22, 614, 644, 398],
  "ladies_op_gg": [320, 680, 560, 346],
- "corner": [1259, 413, 529, 601],
- "corner_gg": [1259, 443, 529, 601],
- "corner_op": [4, 415, 529, 601],
- "corner_op_gg": [350, 519, 455, 517],
  "banhmi": [-5, 845, 599, 498],
  "napa": [0, 877, 1760, 443],
  "hunter": [0, 500, 1760, 820],
- "cable_op": [640, 276, 320, 216],
- "cable_op_gg": [800, 612, 262, 182]};
+ "cable_op": [530, 268, 320, 216],
+ "cable_op_gg": [800, 612, 262, 182],
+ "terraces": [1150, 440, 632, 574],
+ "terraces_gg": [1150, 468, 632, 574],
+ "terraces_op": [-14, 442, 632, 574],
+ "terraces_op_gg": [330, 552, 531, 482],
+ "tahoe": [858, 286, 241, 310],
+ "tahoe_gg": [585, 302, 225, 290],
+ "surf": [816, 308, 385, 248],
+ "surf_gg": [566, 252, 385, 248]};
 /* img: cut-out photo in the scene, card: picture on the choice, tag: where a missing photo's label goes */
 const rounds=[
  {k:'sky',q:'First, choose your weather',s:{n:'Karl the Fog',t:'Bring a layer. Always bring a layer.',card:'fog'},y:{n:'Harbour sunshine',t:'Slip, slop, slap and stay out all day.',card:'sun'}},
- {k:'bridge',q:'Now, a bridge to brag about',s:{n:'Golden Gate Bridge',t:'Painted International Orange.',img:'gg',card:'gg'},y:{n:'Harbour Bridge',t:'Locals call it the Coathanger.',img:'hb',card:'hb'}},
+ {k:'bridge',q:'Now, pick your bridge',s:{n:'Golden Gate Bridge',t:'Painted International Orange.',img:'gg',card:'gg'},y:{n:'Harbour Bridge',t:'Locals call it the Coathanger.',img:'hb',card:'hb'}},
  {k:'land',q:'A landmark for the postcard',s:{n:'Transamerica Pyramid',t:'The point of the whole skyline.',img:'pyramid',card:'pyramid'},y:{n:'Opera House',t:'Sails up in every season.',img:'opera',card:'opera'}},
- {k:'home',q:'Where will everyone live?',s:{n:'Painted Ladies',t:'Victorian charm in full colour.',img:'ladies',card:'ladies'},y:{n:'Corner terrace',t:'Iron lace up top, bougainvillea out front.',img:'corner',card:'corner'}},
+ {k:'home',q:'Where will everyone live?',s:{n:'Painted Ladies',t:'Victorian charm in full colour.',img:'ladies',card:'ladies'},y:{n:'Terrace houses',t:'Iron lace and a front gate that squeaks.',img:'terraces',card:'terraces'}},
  {k:'go',q:'How will you get around?',s:{n:'Cable car',t:'Give it a hill. Any hill.',img:'cable',card:'cable'},y:{n:'Manly ferry',t:'The best commute on the water.',img:'ferry',card:'ferry'}},
  {k:'wake',q:'What gets you out of bed?',s:{n:'Bottomless brunch',t:'Closer to midday. The hills are the workout.',img:'mimosa',card:'brunch'},y:{n:'Avo toast',t:'Earned by an early morning workout. Flat white on the side.',img:'avo',card:'avo'}},
  {k:'loc',q:'Which cheeky locals move in?',s:{n:'Sea lions',t:'You’ll hear them before you see them.',img:'sealion',card:'sealion'},y:{n:'Ibis',t:'Bin chicken to its friends. Guard your lunch.',img:'ibis',card:'ibis'}},
  {k:'food',q:'What’s worth the queue?',s:{n:'Mission burrito',t:'Two hands. No regrets.',img:'burrito',card:'burrito'},y:{n:'Marrickville bánh\u00a0mì',t:'Crunchy roll, extra chilli, no sharing.',img:'banhmi',card:'banhmi'}},
- {k:'wine',q:'Where do you escape for the weekend?',s:{n:'Napa Valley',t:'Big Cabernet and a very long lunch.',img:'napa',card:'napa'},y:{n:'Hunter Valley',t:'Crisp Semillon and kangaroos in the vines.',img:'hunter',card:'hunter'}}];
-const N=['Sydney Proper','Sydney by the Bay','Sydney Lite','Bondi Bay','Sydcisco','San Frydney','Golden Coogee','Golden Gate Bronte','San Francidney','San Francisco Proper'];
-const L=['You didn’t blend two cities. You booked a flight home.','A harbour city with one very San Francisco secret.','Sunny side up, with a little fog in the forecast.','Sydney at heart, with a San Francisco streak.','Leaning Sydney, with one foot in the Bay.','San Francisco at heart, with sand in its shoes.','A Bay Area classic that knows its way around a beach.','San Francisco, with a standing booking in Sydney.','San Francisco through and through, with one Aussie accent.','You know what you love, and it’s seven miles by seven.'];
+ {k:'wine',q:'Where do you escape for the weekend?',s:{n:'Napa Valley',t:'Big Cabernet and a very long lunch.',img:'napa',card:'napa'},y:{n:'Hunter Valley',t:'Crisp Semillon and kangaroos in the vines.',img:'hunter',card:'hunter'}},
+ {k:'brag',q:'What’s everyone bragging about?',s:{n:'A powder day in Tahoe',t:'First lift at nine. Back in the city for dinner.',img:'tahoe',card:'tahoe'},y:{n:'A surf before work',t:'The water was beautiful, actually.',img:'surf',card:'surf'}}];
+const N=['Sydney Proper','Sydney by the Bay','Sydney Lite','Bondi Bay','Sydcisco','Two Harbors','San Frydney','Golden Coogee','Golden Gate Bronte','San Francidney','San Francisco Proper'];
+const L=['You didn’t blend two cities. You booked a flight home.','A harbour city with one very San Francisco secret.','Sunny side up, with a little fog in the forecast.','Sydney at heart, with a San Francisco streak.','Leaning Sydney, with one foot in the Bay.','A perfect split. Two harbors, one horizon.','San Francisco at heart, with sand in its shoes.','A Bay Area classic that knows its way around a beach.','San Francisco, with a standing booking in Sydney.','San Francisco through and through, with one Aussie accent.','You know what you love, and it’s seven miles by seven.'];
 const T=rounds.length;
 
 /* ---------- scene: back to front ---------- */
-const ORDER=['sky','land','bridge','home','go','mist','wine','wake','loc','food'];
+const ORDER=['sky','land','bridge','home','go','mist','brag','wine','wake','loc','food'];
 const at4=n=>{const op=picks[2]=='y'&&AT[n+'_op']?n+'_op':n;const b=AT[picks[1]=='s'&&AT[op+'_gg']?op+'_gg':op];
 /* With the Opera House and the Harbour Bridge, the home steps right to make room for the kangaroo. */
+if(n=='cable'&&op!=n&&picks[1]=='y'&&picks[9]=='y')return [440,...b.slice(1)];
 return op==n+'_op'&&n!='cable'&&picks[1]=='y'&&picks[8]=='y'?[b[0]+225,...b.slice(1)]:b};
 /* The Pyramid stands behind the skyline; the Opera House sits in front of it. */
 const order=()=>picks[2]=='y'?['sky','bridge','land',...ORDER.slice(3)]:ORDER;
@@ -121,13 +127,13 @@ const skyColour=()=>picks[0]=='y'?'#7fc1e4':picks[0]=='s'?'#c3c9cc':'#f2c6a5';
 const pc=(v,t)=>(v/t*100).toFixed(3)+'%';
 const draw=pop=>{const s=$('scene');s.style.backgroundColor=skyColour();const old={};[...s.children].forEach(e=>old[e.dataset.k]=e);
  layers().forEach((l,n)=>{const id=l.src||l.tag;let e=old[l.k];
-  if(!e||e.dataset.id!=id){e=document.createElement(l.src?'img':'i');e.dataset.k=l.k;e.dataset.id=id;if(l.src){e.alt='';e.src='img/'+l.src}else e.textContent=l.tag+' photo to come';
+  if(!e||e.dataset.id!=id){e=document.createElement(l.src?'img':'i');e.dataset.k=l.k;e.dataset.id=id;if(l.src){e.alt='';e.src='img/'+l.src+V}else e.textContent=l.tag+' photo to come';
    if(pop)e.className=['sky','mist','bridge'].includes(l.k)?'fade':l.src?'pop':'fade'}
   e.style.left=pc(l.b[0],1760);e.style.top=pc(l.b[1],1320);if(l.src){e.style.width=pc(l.b[2],1760);e.style.height=pc(l.b[3],1320)}
   if(old[l.k]&&old[l.k]!=e)old[l.k].remove();delete old[l.k];e.onanimationend=()=>e.className='';if(s.children[n]!=e)s.insertBefore(e,s.children[n]||null)});
  Object.values(old).forEach(e=>e.remove());
  s.setAttribute('role','img');s.setAttribute('aria-label','Your city so far: '+(rounds.map((r,i)=>picks[i]&&r[picks[i]].n).filter(Boolean).join(', ')||'an empty harbour'))};
-const card=(r,v)=>{const o=r[v];return `<button data-v="${v}">${o.card?`<img src="img/t_${o.card}.jpg" alt="">`:'<em>Photo to come</em>'}<span><b>${o.n}</b><small>${o.t}</small></span></button>`};
+const card=(r,v)=>{const o=r[v];return `<button data-v="${v}">${o.card?`<img src="img/t_${o.card}.jpg${V}" alt="">`:'<em>Photo to come</em>'}<span><b>${o.n}</b><small>${o.t}</small></span></button>`};
 
 /* ---------- state ---------- */
 let picks=Array(T).fill(''),at=0,name='';
@@ -136,7 +142,7 @@ const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(state()))}catch{}};
 const count=()=>picks.filter(p=>p=='s').length,cityName=()=>name.trim()||N[count()];
 const mix=()=>{const s=count();return s==T?'All San Francisco':s==0?'All Sydney':`${s} part${s>1?'s':''} San Francisco, ${T-s} part${s<T-1?'s':''} Sydney`};
 const ui=focus=>{
- const end=at>=T;$('play').hidden=end;$('done').hidden=!end;
+ const end=at>=T;$('play').hidden=end;$('done').hidden=!end;$('credits').hidden=!end;
  $('bar').innerHTML=picks.map(p=>`<i class="${p}"></i>`).join('');
  if(!end){const r=rounds[at];$('step').textContent=`${at+1} of ${T}`;$('q').textContent=r.q;$('cards').innerHTML=card(r,'s')+card(r,'y');$('back').hidden=!at;if(focus)$('q').focus({preventScroll:true})}
  else{$('name').value=cityName();$('mix').textContent=mix();$('line').textContent=L[count()];
@@ -155,7 +161,7 @@ const postcard=async()=>{
  try{await Promise.all([document.fonts.load('700 90px "DM Sans"'),document.fonts.load('600 60px Caveat')])}catch{}
  const c=document.createElement('canvas');c.width=1200;c.height=1300;const x=c.getContext('2d'),K=1120/1760;
  x.fillStyle='#f5f0e9';x.fillRect(0,0,1200,1300);x.save();x.beginPath();x.rect(40,40,1120,840);x.clip();x.fillStyle=skyColour();x.fillRect(40,40,1120,840);
- for(const l of layers()){if(!l.src)continue;const im=await createImageBitmap(await(await fetch('img/'+l.src)).blob());x.drawImage(im,40+l.b[0]*K,40+l.b[1]*K,l.b[2]*K,l.b[3]*K)}
+ for(const l of layers()){if(!l.src)continue;const im=await createImageBitmap(await(await fetch('img/'+l.src+V)).blob());x.drawImage(im,40+l.b[0]*K,40+l.b[1]*K,l.b[2]*K,l.b[3]*K)}
  x.restore();
  x.fillStyle='#b93a26';x.font='600 60px Caveat, cursive';x.fillText('Greetings from',44,966);
  x.fillStyle='#0d1b3e';fit(x,cityName(),1110,116,['700','"DM Sans", sans-serif']);x.fillText(cityName(),40,1076);
@@ -171,9 +177,9 @@ $('save').onclick=async()=>{const m=$('msg');m.textContent='Making your postcard
 
 /* ---------- start ---------- */
 const start=d=>{let s=d?.picks?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
- if(Array.isArray(s?.picks)&&s.picks.length==10)s.picks.splice(8,1);
+ if(Array.isArray(s?.picks)&&s.picks.length==9)s.picks.push('');
  if(Array.isArray(s?.picks)&&s.picks.length==T&&s.picks.every(p=>['','s','y'].includes(p))){picks=s.picks;at=picks.indexOf('');if(at<0)at=T;name=String(s.name||'').slice(0,22)}draw();ui()};
-[...new Set([...Object.keys(AT).filter(n=>!/_gg$|_op$|sky/.test(n)),'cable_gg'])].forEach(n=>new Image().src='img/'+n+'.webp');
+[...new Set([...Object.keys(AT).filter(n=>!/_gg$|_op$|sky/.test(n)),'cable_gg'])].forEach(n=>new Image().src='img/'+n+'.webp'+V);
 window.claude?.hot?.snapshot?.(state);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
