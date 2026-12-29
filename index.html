@@ -45,11 +45,11 @@ footer{margin-top:32px;font-size:13px;color:var(--soft);max-width:70ch}#msg{font
 #card.done #scene{border-radius:2px}
 #greet{display:block;width:100%;height:auto;padding:0 0 clamp(4px,1.2vw,10px)}
 #theme{font:700 clamp(28px,8vw,54px)/1.1 Caveat,cursive;color:#c8402a;white-space:nowrap;padding:clamp(8px,2vw,14px) 0 2px}
-#card [hidden],#bar[hidden]{display:none}#line{margin:12px 0 18px}
+#card [hidden],#bar[hidden],#intro[hidden]{display:none}#line{margin:12px 0 18px}
 @media(min-width:900px){#theme{font-size:clamp(26px,3vw,42px)}}
 </style></head><body>
 <main>
-<header><h1>Build your ultimate city</h1><p>Ten choices between San Francisco and Sydney. One city that’s all yours.</p></header>
+<header id="intro"><h1>Build your ultimate city</h1><p>Ten choices between San Francisco and Sydney. One city that’s all yours.</p></header>
 <div class="stage">
 <div><div id="card"><canvas id="greet" width="1100" height="310" role="img" aria-label="Greetings from your city" hidden></canvas><div id="scene"></div><p id="theme" hidden>The Aussie Gala 2027</p></div><div id="bar" aria-hidden="true"></div></div>
 <section id="play"><p class="step" id="step"></p><h2 id="q" tabindex="-1"></h2><div id="cards"></div>
@@ -60,7 +60,7 @@ footer{margin-top:32px;font-size:13px;color:var(--soft);max-width:70ch}#msg{font
 <footer id="credits" hidden>Photos on Unsplash by Henrique Felix, Gabriel Tovar, Timo Wielink, Joshua Sortino, Ilse Orsel, Luke White, Dominic Kurniawan Suryaputra, James Wainscoat, Gary Runn, Snappr, Maria Klichik, Lisha Riabinina, Yvette Goldberg, Federico Bottos, CHUTTERSNAP, Jo Quinn, Patrick Hodskins and Vida Huang.</footer></main>
 <script>
 {
-const $=i=>document.getElementById(i),V='?v=9';
+const $=i=>document.getElementById(i),V='?v=10';
 /* Each picture's place in a 1760 x 1320 scene: x, y, width, height. A name ending _gg is its place when the Golden Gate is chosen, and _op when the Opera House takes the right-hand shore. */
 const AT={"hb": [0, 433, 1760, 887],
  "gg": [0, 23, 1760, 1297],
@@ -147,7 +147,7 @@ const KEY='ultimate-city-v1',state=()=>({picks,at});
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(state()))}catch{}};
 const count=()=>picks.filter(p=>p=='s').length,cityName=()=>N[count()];
 const ui=focus=>{
- const end=at>=T;$('play').hidden=end;$('done').hidden=!end;$('bar').hidden=end;$('credits').hidden=$('greet').hidden=$('theme').hidden=!end;$('card').classList.toggle('done',end);if(end){showGreeting();fonts().then(showGreeting)}
+ const end=at>=T;$('play').hidden=end;$('done').hidden=!end;$('bar').hidden=$('intro').hidden=end;$('credits').hidden=$('greet').hidden=$('theme').hidden=!end;$('card').classList.toggle('done',end);if(end){showGreeting();fonts().then(showGreeting)}
  $('bar').innerHTML=picks.map(p=>`<i class="${p}"></i>`).join('');
  if(!end){const r=rounds[at];$('step').textContent=`${at+1} of ${T}`;$('q').textContent=r.q;$('cards').innerHTML=card(r,'s')+card(r,'y');$('back').hidden=!at;if(focus)$('q').focus({preventScroll:true})}
  else{$('line').textContent=L[count()];}
