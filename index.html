@@ -51,10 +51,10 @@ footer{margin-top:32px;font-size:13px;color:var(--soft);max-width:70ch}#msg{font
 <p id="mix"></p><p id="line"></p><div id="swaps" aria-label="Swap any choice"></div>
 <div class="row"><button class="main" id="save">Save my postcard</button><button class="quiet" id="again">Start again</button></div><p id="msg" role="status"></p></section>
 </div>
-<footer id="credits" hidden>Photos on Unsplash by Henrique Felix, Gabriel Tovar, Timo Wielink, Joshua Sortino, Ilse Orsel, Luke White, Jacqueline A. Hernandez, Dominic Kurniawan Suryaputra, James Wainscoat, Gary Runn, Gaby Yerden, Snappr, Maria Klichik, Lisha Riabinina, Yvette Goldberg, Federico Bottos, CHUTTERSNAP, Angie Baongoc, Jo Quinn, Patrick Hodskins and Vida Huang, and on Pexels by <a href="https://macourtmedia.com" target="_blank" rel="noopener">Macourt Media</a>.</footer></main>
+<footer id="credits" hidden>Photos on Unsplash by Henrique Felix, Gabriel Tovar, Timo Wielink, Joshua Sortino, Ilse Orsel, Luke White, Dominic Kurniawan Suryaputra, James Wainscoat, Gary Runn, Snappr, Maria Klichik, Lisha Riabinina, Yvette Goldberg, Federico Bottos, CHUTTERSNAP, Jo Quinn, Patrick Hodskins and Vida Huang.</footer></main>
 <script>
 {
-const $=i=>document.getElementById(i),V='?v=5';
+const $=i=>document.getElementById(i),V='?v=6';
 /* Each picture's place in a 1760 x 1320 scene: x, y, width, height. A name ending _gg is its place when the Golden Gate is chosen, and _op when the Opera House takes the right-hand shore. */
 const AT={"hb": [0, 433, 1760, 887],
  "gg": [0, 23, 1760, 1297],
@@ -67,13 +67,11 @@ const AT={"hb": [0, 433, 1760, 887],
  "ferry_gg": [468, 855, 624, 226],
  "cable": [269, 366, 320, 216],
  "cable_gg": [368, 527, 262, 182],
- "mimosa": [595, 822, 190, 414],
  "burrito": [40, 924, 545, 454],
  "sealion": [969, 692, 480, 630],
  "ibis": [913, 739, 847, 583],
  "fogsky": [0, 0, 1760, 1320],
  "mist": [0, 0, 1760, 1320],
- "avo": [519, 820, 382, 450],
  "opera": [1084, 693, 687, 304],
  "opera_gg": [1084, 715, 687, 304],
  "ladies_op": [-22, 614, 644, 398],
@@ -83,22 +81,24 @@ const AT={"hb": [0, 433, 1760, 887],
  "hunter": [0, 500, 1760, 820],
  "cable_op": [530, 268, 320, 216],
  "cable_op_gg": [800, 612, 262, 182],
- "terraces": [1150, 440, 632, 574],
- "terraces_gg": [1150, 468, 632, 574],
- "terraces_op": [-14, 442, 632, 574],
- "terraces_op_gg": [330, 552, 531, 482],
  "tahoe": [858, 286, 241, 310],
  "tahoe_gg": [585, 302, 225, 290],
  "surf": [816, 308, 385, 248],
- "surf_gg": [566, 252, 385, 248]};
+ "surf_gg": [566, 252, 385, 248],
+ "jacaranda": [1204, 283, 574, 729],
+ "jacaranda_gg": [1204, 311, 574, 729],
+ "jacaranda_op": [-20, 285, 574, 729],
+ "jacaranda_op_gg": [352, 405, 494, 627],
+ "coupe": [586, 846, 228, 400],
+ "coffee": [508, 895, 410, 367]};
 /* img: cut-out photo in the scene, card: picture on the choice, tag: where a missing photo's label goes */
 const rounds=[
  {k:'sky',q:'First, choose your weather',s:{n:'Karl the Fog',t:'Bring a layer. Always bring a layer.',card:'fog'},y:{n:'Harbour sunshine',t:'Slip, slop, slap and stay out all day.',card:'sun'}},
  {k:'bridge',q:'Now, pick your bridge',s:{n:'Golden Gate Bridge',t:'Painted International Orange.',img:'gg',card:'gg'},y:{n:'Harbour Bridge',t:'Locals call it the Coathanger.',img:'hb',card:'hb'}},
  {k:'land',q:'A landmark for the postcard',s:{n:'Transamerica Pyramid',t:'The point of the whole skyline.',img:'pyramid',card:'pyramid'},y:{n:'Opera House',t:'Sails up in every season.',img:'opera',card:'opera'}},
- {k:'home',q:'Where will everyone live?',s:{n:'Painted Ladies',t:'Victorian charm in full colour.',img:'ladies',card:'ladies'},y:{n:'Terrace houses',t:'Iron lace and a front gate that squeaks.',img:'terraces',card:'terraces'}},
+ {k:'home',q:'Where will everyone live?',s:{n:'Painted Ladies',t:'Victorian charm in full colour.',img:'ladies',card:'ladies'},y:{n:'Terrace houses',t:'Iron lace and a front gate that squeaks.',img:'jacaranda',card:'terraces'}},
  {k:'go',q:'How will you get around?',s:{n:'Cable car',t:'Give it a hill. Any hill.',img:'cable',card:'cable'},y:{n:'Manly ferry',t:'The best commute on the water.',img:'ferry',card:'ferry'}},
- {k:'wake',q:'What gets you out of bed?',s:{n:'Bottomless brunch',t:'Closer to midday. The hills are the workout.',img:'mimosa',card:'brunch'},y:{n:'Avo toast',t:'Earned by an early morning workout. Flat white on the side.',img:'avo',card:'avo'}},
+ {k:'wake',q:'What gets you out of bed?',s:{n:'Bottomless brunch',t:'Closer to midday. The hills are the workout.',img:'coupe',card:'brunch'},y:{n:'Flat white',t:'Earned by an early morning workout. Banana bread on the side.',img:'coffee',card:'coffee'}},
  {k:'loc',q:'Which cheeky locals move in?',s:{n:'Sea lions',t:'You’ll hear them before you see them.',img:'sealion',card:'sealion'},y:{n:'Ibis',t:'Bin chicken to its friends. Guard your lunch.',img:'ibis',card:'ibis'}},
  {k:'food',q:'What’s worth the queue?',s:{n:'Mission burrito',t:'Two hands. No regrets.',img:'burrito',card:'burrito'},y:{n:'Marrickville bánh\u00a0mì',t:'Crunchy roll, extra chilli, no sharing.',img:'banhmi',card:'banhmi'}},
  {k:'wine',q:'Where do you escape for the weekend?',s:{n:'Napa Valley',t:'Big Cabernet and a very long lunch.',img:'napa',card:'napa'},y:{n:'Hunter Valley',t:'Crisp Semillon and kangaroos in the vines.',img:'hunter',card:'hunter'}},
@@ -112,7 +112,7 @@ const ORDER=['sky','land','bridge','home','go','mist','brag','wine','wake','loc'
 const at4=n=>{const op=picks[2]=='y'&&AT[n+'_op']?n+'_op':n;const b=AT[picks[1]=='s'&&AT[op+'_gg']?op+'_gg':op];
 /* With the Opera House and the Harbour Bridge, the home steps right to make room for the kangaroo. */
 if(n=='cable'&&op!=n&&picks[1]=='y'&&picks[9]=='y')return [440,...b.slice(1)];
-return op==n+'_op'&&n!='cable'&&picks[1]=='y'&&picks[8]=='y'?[b[0]+225,...b.slice(1)]:b};
+return op==n+'_op'&&n!='cable'&&picks[1]=='y'&&picks[8]=='y'?[b[0]+(n=='jacaranda'?130:225),...b.slice(1)]:b};
 /* The Pyramid stands behind the skyline; the Opera House sits in front of it. */
 const order=()=>picks[2]=='y'?['sky','bridge','land',...ORDER.slice(3)]:ORDER;
 const layers=()=>order().map(k=>{
