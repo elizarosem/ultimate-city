@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Build your ultimate city</title>
-<meta name="claude:search" content="An interactive city builder for the 51st Australian Gala. Guests make eight picks between San Francisco and Sydney, from bridges to street food, and watch an illustrated harbour city assemble. They can name the city, swap any pick and save a postcard. A playful this-or-that quiz in cream and navy.">
+<meta name="claude:search" content="An interactive city builder for the 51st Australian Gala. Guests make nine picks between San Francisco and Sydney, from bridges to street food, and watch an illustrated harbour city assemble. They can name the city, swap any pick and save a postcard. A playful this-or-that quiz in cream and navy.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@600&display=swap">
@@ -22,7 +22,7 @@ header{margin-bottom:16px}header h1{font-size:clamp(30px,5vw,50px)}header p{colo
 #scene{border-radius:6px;overflow:hidden}
 .pop>*{animation:pop .55s cubic-bezier(.2,1.4,.4,1);transform-box:fill-box;transform-origin:50% 100%}.fade{animation:fade .6s}
 @keyframes pop{from{transform:translateY(24px) scale(.7);opacity:0}}@keyframes fade{from{opacity:0}}
-#bar{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:10px}#bar i{height:6px;border-radius:3px;background:var(--line)}#bar .s{background:var(--sf)}#bar .y{background:var(--syd)}
+#bar{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin-top:10px}#bar i{height:6px;border-radius:3px;background:var(--line)}#bar .s{background:var(--sf)}#bar .y{background:var(--syd)}
 h2{font-size:clamp(24px,3.4vw,34px)}
 .step{color:var(--soft);font-size:14px;margin-bottom:4px}
 #cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 10px}
@@ -42,7 +42,7 @@ label{font-size:14px;color:var(--soft)}
 #msg{font-size:14px;color:var(--soft);min-height:1.5em;margin-top:8px}
 </style></head><body>
 <main>
-<header><h1>Build your ultimate city</h1><p>Eight choices between San Francisco and Sydney. One city that’s all yours.</p></header>
+<header><h1>Build your ultimate city</h1><p>Nine choices between San Francisco and Sydney. One city that’s all yours.</p></header>
 <div class="stage">
 <div><div id="scene"></div><div id="bar" aria-hidden="true"></div></div>
 <section id="play"><p class="step" id="step"></p><h2 id="q" tabindex="-1"></h2><div id="cards"></div>
@@ -87,6 +87,9 @@ const cockies=()=>`<g>${rect(336,434,14,46,'#5b4a38',3)}${rect(446,434,14,46,'#5
 const stall=(a,sign,top)=>`<g>${rect(506,470,6,90,'#7a634a')}${rect(622,470,6,90,'#7a634a')}${rect(500,512,134,48,'#fffaf0',3)}${rect(500,512,134,7,a,2)}${R(7,i=>path(`M${497+i*20} 458h20v22q-10 10-20 0z`,i%2?'#fffaf0':a))}${rect(495,452,144,8,a,3)}<text x="567" y="546" font-family="DM Sans,Arial,sans-serif" font-weight="700" font-size="19" text-anchor="middle" fill="#0d1b3e">${sign}</text>${top}</g>`;
 const burrito=()=>stall('#c8452f','Burritos',`<g transform="rotate(-16 567 422)">${rect(520,398,96,42,'#e8c48f',21)}${circ(604,419,18,'#f3dcb0')}${circ(601,411,5,'#4f8a3d')}${circ(610,419,5,'#b93a26')}${circ(600,425,5,'#5a3524')}${path('M520 419a21 21 0 0 1 21-21h22q-10 20 0 42h-22a21 21 0 0 1-21-21z','#cfd6dc')}${line('M534 404l14 28M546 400l12 34','#aab4bd',2)}</g>`);
 const banhmi=()=>stall('#0f6b80','Bánh mì',`<g transform="rotate(-9 567 418)">${path('M500 424Q500 448 526 448H608Q636 448 636 424Z','#c98a3f')}${path('M500 424h136q0 6-3 10H503q-3-4-3-10z','#f6e3bd')}${path('M498 424q8-12 17-3 8-11 17-1 9-11 18 0 8-10 17 0 9-11 18 0 8-10 17 0 9-11 18 0 9-9 18 1l3 4z','#4f8a3d')}${line('M508 419l22-5M540 420l24-6M574 419l22-5M606 420l20-4','#f08a2c',5)}${line('M520 422l20 2M556 423l18-3M592 423l20 1','#fff6e4',4)}${circ(550,414,5,'#b93a26')}${circ(603,414,5,'#b93a26')}${rect(512,425,112,6,'#a8584a',3)}${path('M498 414Q500 380 534 378H602Q636 380 638 414Q568 404 498 414Z','#dc9f50')}${path('M510 398Q518 385 538 384H598Q612 385 620 391Q560 386 510 398Z','#efc07a')}${line('M538 387l10 13M564 385l10 14M590 385l10 14','#b5762f',3)}${path('M494 408L548 402L540 454H512Q494 450 494 424Z','#fffdf7')}${line('M503 416l36-4M503 427l35-3M506 438l31-2','#0f6b80',2)}</g>`);
+const table=t=>`<ellipse cx="368" cy="590" rx="50" ry="6" fill="#c7b08a"/>${rect(364,540,8,48,'#7a634a')}${rect(342,584,52,6,'#7a634a',3)}${rect(306,532,124,10,'#fffaf0',5)}${rect(306,538,124,5,'#d2bd9b',2)}${t}`;
+const brunch=()=>`<g>${table(`${path('M318 527h50q-4 6-12 6h-26q-8 0-12-6z','#a9c4cf')}${[519,511,503].map((y,i)=>rect(323+i%2,y,40,8,i%2?'#d99a4e':'#e8b568',4)).join('')}${path('M328 505q0-6 15-6t16 6q-1 8-5 8t-4-5q-3 9-7 9t-5-9z','#9a4f20')}${rect(337,494,12,7,'#ffe9a0',2)}${[385,410].map(x=>path(`M${x-7} 488h14l-2 26q-5 6-10 0z`,'#ffffffcc')+path(`M${x-6.4} 495h12.8l-1.6 18q-5 5-9.6 0z`,'#f59a23')+rect(x-1,516,2,14,'#ffffffdd')+rect(x-6,529,12,3,'#ffffffdd',1)+circ(x+6,488,5,'#f7b23b')).join('')}`)}${line('M440 588V548H480V588M480 548V500','#7a634a',5)}${line('M458 545H440V584','#0d1b3e',13)}${rect(446,497,28,52,'#c8452f',11)}${line('M452 510L434 524L424 512','#e0a988',7)}${circ(459,480,14,'#e0a988')}${path('M445 478Q444 462 460 462Q478 463 475 484Q470 472 445 478Z','#5a3524')}${rect(444,478,12,7,'#0d1b3e',3)}${line('M455 480h14','#0d1b3e',2)}</g>`;
+const workout=()=>`<g>${table(`${path('M312 527h58q-4 6-12 6h-34q-8 0-12-6z','#fffdf7')}${path('M316 526l4-13q22-7 44 0l3 13z','#c98a3f')}${path('M319 515q3-9 12-6 10-6 18 0 12-4 16 6-22 5-46 0z','#7fae45')}${circ(332,510,3,'#fffaf0')}${circ(344,508,3,'#fffaf0')}${circ(355,511,3,'#c8452f')}${path('M408 511q15-1 12 9t-18 7','none','stroke="#fffdf7" stroke-width="4"')}${path('M382 508h28q0 24-10 25h-8q-10-1-10-25z','#fffdf7')}<ellipse cx="396" cy="508" rx="14" ry="4" fill="#a9713f"/>${line('M391 500q-3-5 0-9M400 500q-3-5 0-9','#fffffff0',2.5)}`)}<ellipse cx="462" cy="592" rx="30" ry="4" fill="#c7b08a"/>${line('M462 540L444 562L452 586','#c98f70',9)}${line('M464 540L482 558L498 550','#e0a988',9)}${line('M449 588h12M499 545l4 11','#c8452f',7)}${path('M452 530h23l12 17-13 8-10-10-12 12-11-9z','#0d1b3e')}${line('M462 504L443 514L436 500','#c98f70',7)}${path('M453 498q12-6 22 1l1 36h-25z','#0f6b80')}${line('M469 504L484 520L497 508','#e0a988',7)}${circ(461,480,13,'#e0a988')}${path('M448 479q0-14 14-14 13 1 13 15l10 8-15-4q-2-7-22-5z','#5a3524')}${line('M449 476q12-4 25-1','#f2c230',4)}</g>`;
 const garage=()=>`<g>${path('M660 480L722 446L784 480Z','#5b6b86')}${rect(666,478,112,84,'#d8dfe8')}${rect(680,494,84,68,'#ffe7a3')}${rect(680,488,84,10,'#8593a8')}${R(3,i=>line(`M680 ${490+i*3}h84`,'#6d7b91',1))}${path('M722 502q16 14 14 42h-28q-2-28 14-42z','#fffdf7')}${path('M722 502q9 8 12 18h-24q3-10 12-18z','#c8452f')}${path('M708 532l-10 18h12zM736 532l10 18h-12z','#c8452f')}${circ(722,529,5,'#0f6b80')}${rect(752,540,10,22,'#0d1b3e',3)}${circ(757,534,6,'#e0a988')}${rect(686,546,14,16,'#a98a68')}</g>`;
 const surf=()=>`<g><ellipse cx="722" cy="564" rx="62" ry="8" fill="#c7b08a"/>${line('M716 560L704 440','#fffaf0',5)}${path('M650 462Q664 404 706 416Q752 408 766 450Q738 444 727 454Q706 446 690 458Q668 452 650 462Z','#f2c230')}${path('M690 458Q688 430 706 416Q722 430 727 454Q706 446 690 458Z','#fffaf0')}<g transform="rotate(8 760 505)"><ellipse cx="760" cy="506" rx="14" ry="58" fill="#0f6b80"/>${rect(757,450,5,112,'#fffaf0')}</g>${rect(664,552,58,11,'#c8452f',3)}${rect(676,552,8,11,'#fffaf0')}${rect(700,552,8,11,'#fffaf0')}${circ(742,554,9,'#fffaf0')}</g>`;
 
@@ -97,39 +100,40 @@ const rounds=[
  {k:'land',q:'A landmark for the postcard',c:[322,46,465,310],s:['Transamerica Pyramid','The point of the whole skyline.',pyramid],y:['Opera House','Sails up in every season.',opera]},
  {k:'home',q:'Where will everyone live?',c:[575,208,225,150],s:['Painted Ladies','Victorian charm in full colour.',ladies],y:['Paddington terraces','Iron lace and a front gate that squeaks.',terraces]},
  {k:'go',q:'How will you get around?',s:['Cable car','Hang on tight around the corner.',cable,,[30,410,240,160]],y:['Harbour ferry','The best commute on the water.',ferry,,[60,318,240,160]]},
+ {k:'wake',q:'What’s gotten you out of bed?',c:[290,452,222,148],s:['Bottomless brunch','Closer to midday. The hills are the workout.',brunch],y:['Early morning workout','Followed by a flat white and avo toast.',workout]},
  {k:'loc',q:'Which noisy locals move in?',c:[285,310,228,152],s:['Sea lions','First in line for the best spot on the pier.',lions],y:['Cockatoos','Nothing on your balcony is safe.',cockies]},
  {k:'food',q:'What’s worth the queue?',c:[417,370,300,200],s:['Mission burrito','Two hands. No regrets.',burrito],y:['Marrickville bánh\u00a0mì','Crunchy roll, extra chilli, no sharing.',banhmi]},
  {k:'eve',q:'How does the workday end?',c:[542,402,258,172],s:['Building in the garage','It’s nearly ready to launch.',garage],y:['Straight to the beach','The meeting can wait. The surf can’t.',surf]}];
-const N=['Sydney Proper','Sydney by the Bay','Port Karl','Sydcisco','Two Harbors','San Frydney','Golden Coogee','San Franbondi','San Francisco Proper'];
-const L=['You didn’t blend two cities. You booked a flight home.','A harbour city with one very San Francisco secret.','Sunny side up, with a little fog in the forecast.','Sydney at heart, with a San Francisco streak.','A perfect split. Two harbors, one horizon.','San Francisco at heart, with sand in its shoes.','A Bay Area classic that knows its way around a beach.','San Francisco through and through, with one Aussie accent.','You know what you love, and it’s seven miles by seven.'];
+const N=['Sydney Proper','Sydney by the Bay','Port Karl','Sydcisco','Two Harbors','One Horizon','San Frydney','Golden Coogee','San Franbondi','San Francisco Proper'];
+const L=['You didn’t blend two cities. You booked a flight home.','A harbour city with one very San Francisco secret.','Sunny side up, with a little fog in the forecast.','Sydney at heart, with a San Francisco streak.','As close as it gets, with Sydney just ahead. Two harbors, one horizon.','As close as it gets, with San Francisco just ahead. Two harbors, one horizon.','San Francisco at heart, with sand in its shoes.','A Bay Area classic that knows its way around a beach.','San Francisco through and through, with one Aussie accent.','You know what you love, and it’s seven miles by seven.'];
 
 /* ---------- scene ---------- */
 const g=(a,b,id)=>`<linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
-$('scene').innerHTML=`<svg id="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Your city so far"><defs>${g('#b7c6d8','#f6e2cf','dawn')}${g('#8fa3b3','#f0ddd2','mist')}${g('#2f8fcb','#d3eef6','blue')}${g('#4d93a8','#1c5675','sea')}</defs>${base}<g id="sky"></g>${hills}<g id="bridge"></g><g id="land"></g><g id="sky2"></g><g id="home"></g>${water}${quay}<g id="go"></g><g id="loc"></g><g id="food"></g><g id="eve"></g></svg>`;
+$('scene').innerHTML=`<svg id="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Your city so far"><defs>${g('#b7c6d8','#f6e2cf','dawn')}${g('#8fa3b3','#f0ddd2','mist')}${g('#2f8fcb','#d3eef6','blue')}${g('#4d93a8','#1c5675','sea')}</defs>${base}<g id="sky"></g>${hills}<g id="bridge"></g><g id="land"></g><g id="sky2"></g><g id="home"></g>${water}${quay}<g id="go"></g><g id="loc"></g><g id="food"></g><g id="eve"></g><g id="wake"></g></svg>`;
 const get=(r,v)=>r[v];
 const draw=(i,anim)=>{const r=rounds[i],v=picks[i],e=$(r.k);e.innerHTML=v?get(r,v)[2]():'';e.setAttribute('class',anim?(r.k=='sky'?'fade':'pop'):'');if(r.k=='sky')$('sky2').innerHTML=v?r[v][3]():''};
 const card=(r,v)=>{const a=r[v],c=a[4]||r.c,sky=r.k=='sky';return `<button data-v="${v}"><svg viewBox="${c.join(' ')}" preserveAspectRatio="xMidYMid slice" style="aspect-ratio:3/2" aria-hidden="true">${base}${sky?a[2]():''}${hills}${sky?a[3]():''}${water}${quay}${sky?'':a[2]()}</svg><span><b>${a[0]}</b><small>${a[1]}</small></span></button>`};
 
 /* ---------- state ---------- */
-let picks=Array(8).fill(''),at=0,name='';
+let picks=Array(9).fill(''),at=0,name='';
 const KEY='ultimate-city-v1',state=()=>({picks,at,name});
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(state()))}catch{}};
 const count=()=>picks.filter(p=>p=='s').length,cityName=()=>name.trim()||N[count()];
-const mix=()=>{const s=count();return s==8?'All San Francisco':s==0?'All Sydney':`${s} part${s>1?'s':''} San Francisco, ${8-s} part${s<7?'s':''} Sydney`};
+const mix=()=>{const s=count();return s==9?'All San Francisco':s==0?'All Sydney':`${s} part${s>1?'s':''} San Francisco, ${9-s} part${s<8?'s':''} Sydney`};
 const ui=focus=>{
- const end=at>7;$('play').hidden=end;$('done').hidden=!end;
+ const end=at>8;$('play').hidden=end;$('done').hidden=!end;
  $('bar').innerHTML=picks.map(p=>`<i class="${p}"></i>`).join('');
- if(!end){const r=rounds[at];$('step').textContent=`${at+1} of 8`;$('q').textContent=r.q;$('cards').innerHTML=card(r,'s')+card(r,'y');$('back').hidden=!at;if(focus)$('q').focus({preventScroll:true})}
+ if(!end){const r=rounds[at];$('step').textContent=`${at+1} of 9`;$('q').textContent=r.q;$('cards').innerHTML=card(r,'s')+card(r,'y');$('back').hidden=!at;if(focus)$('q').focus({preventScroll:true})}
  else{$('name').value=cityName();$('mix').textContent=mix();$('line').textContent=L[count()];
   $('swaps').innerHTML=rounds.map((r,i)=>`<div>${['s','y'].map(v=>`<button class="${v}" data-i="${i}" data-v="${v}" aria-pressed="${picks[i]==v}">${r[v][0]}</button>`).join('')}</div>`).join('')}
  keep()};
 const all=a=>rounds.forEach((_,i)=>draw(i,a));
-$('cards').onclick=e=>{const b=e.target.closest('button');if(!b)return;picks[at]=b.dataset.v;draw(at,1);at++;ui(1);if(at>7)$('scene').scrollIntoView({block:'nearest'})};
+$('cards').onclick=e=>{const b=e.target.closest('button');if(!b)return;picks[at]=b.dataset.v;draw(at,1);at=picks.indexOf('');if(at<0)at=9;ui(1);if(at>8)$('scene').scrollIntoView({block:'nearest'})};
 $('back').onclick=()=>{at--;picks[at]='';draw(at);ui(1)};
-$('lucky').onclick=()=>{picks=picks.map((p,i)=>i<at&&p||(Math.random()<.5?'s':'y'));at=8;all(1);ui()};
+$('lucky').onclick=()=>{picks=picks.map((p,i)=>p||(Math.random()<.5?'s':'y'));at=9;all(1);ui()};
 $('swaps').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{i,v}=b.dataset;if(picks[i]==v)return;picks[i]=v;draw(+i,1);ui();$('swaps').querySelector(`[data-i="${i}"][data-v="${v}"]`).focus({preventScroll:true});$('msg').textContent=''};
 $('name').oninput=e=>{name=e.target.value;keep()};$('name').onblur=()=>$('name').value=cityName();
-$('again').onclick=()=>{picks=Array(8).fill('');at=0;name='';$('msg').textContent='';all();ui(1);scrollTo({top:0})};
+$('again').onclick=()=>{picks=Array(9).fill('');at=0;name='';$('msg').textContent='';all();ui(1);scrollTo({top:0})};
 
 /* ---------- postcard ---------- */
 const fit=(x,t,w,s,f)=>{do x.font=`${f[0]} ${s}px ${f[1]}`;while(x.measureText(t).width>w&&(s-=4)>30)};
@@ -153,7 +157,8 @@ $('save').onclick=async()=>{const m=$('msg');m.textContent='Making your postcard
 
 /* ---------- start ---------- */
 const start=d=>{let s=d?.picks?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
- if(Array.isArray(s?.picks)&&s.picks.length==8&&s.picks.every(p=>['','s','y'].includes(p))){picks=s.picks;at=picks.indexOf('');if(at<0)at=8;name=String(s.name||'').slice(0,22)}all();ui()};
+ if(Array.isArray(s?.picks)&&s.picks.length==8)s.picks.splice(5,0,'');
+ if(Array.isArray(s?.picks)&&s.picks.length==9&&s.picks.every(p=>['','s','y'].includes(p))){picks=s.picks;at=picks.indexOf('');if(at<0)at=9;name=String(s.name||'').slice(0,22)}all();ui()};
 window.claude?.hot?.snapshot?.(state);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
