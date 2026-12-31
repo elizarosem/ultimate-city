@@ -48,6 +48,8 @@ footer{margin-top:32px;font-size:13px;color:var(--soft);max-width:70ch}#msg{font
 #card [hidden],#bar[hidden],#intro[hidden]{display:none}#line{margin:12px 0 18px}
 @media(min-width:900px){#theme{font-size:clamp(26px,3vw,42px)}}
 h1 span{display:block}
+#tickets{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 22px;border:1.5px solid currentColor;border-radius:4px;color:inherit;font-weight:600;font-size:16px;text-decoration:none}
+#tickets:hover{background:#0d1b3e;color:#fff;border-color:#0d1b3e}#tickets:focus-visible{outline:3px solid #1c6fb5;outline-offset:2px}
 </style></head><body>
 <main>
 <header id="intro"><h1>Two Harbors, One Horizon. <span>But what would be your ultimate city?</span></h1></header>
@@ -56,12 +58,12 @@ h1 span{display:block}
 <section id="play"><p class="step" id="step"></p><h2 id="q" tabindex="-1"></h2><div id="cards"></div>
 <div class="row"><button class="quiet" id="back">Back</button><button class="quiet" id="lucky">Surprise me</button></div></section>
 <section id="done" hidden><p id="line"></p>
-<div class="row"><button class="main" id="save">Save my postcard</button><button class="quiet" id="again">Start again</button></div><p id="msg" role="status"></p></section>
+<div class="row"><button class="main" id="save">Save my postcard</button><button class="quiet" id="again">Start again</button></div><p id="msg" role="status"></p><a id="tickets" href="https://www.sfaussies.com/The-Annual-Australian-Gala" target="_blank" rel="noopener">Get tickets to the Aussie Gala</a></section>
 </div>
 <footer id="credits" hidden>Photos on Unsplash by Henrique Felix, Gabriel Tovar, Timo Wielink, Joshua Sortino, Ilse Orsel, Luke White, Dominic Kurniawan Suryaputra, James Wainscoat, Gary Runn, Snappr, Maria Klichik, Lisha Riabinina, Yvette Goldberg, Federico Bottos, CHUTTERSNAP, Jo Quinn, Patrick Hodskins and Vida Huang.</footer></main>
 <script>
 {
-const $=i=>document.getElementById(i),V='?v=14';
+const $=i=>document.getElementById(i),V='?v=15';
 /* Each picture's place in a 1760 x 1320 scene: x, y, width, height. A name ending _gg is its place when the Golden Gate is chosen, and _op when the Opera House takes the right-hand shore. */
 const AT={"hb": [0, 433, 1760, 887],
  "gg": [0, 23, 1760, 1297],
@@ -111,7 +113,7 @@ const rounds=[
  {k:'brag',q:'What’s everyone bragging about?',s:{n:'A powder day in Tahoe',t:'Back in the city for dinner.',img:'tahoe',card:'tahoe'},y:{n:'A surf before work',t:'The water was beautiful, actually.',img:'surf',card:'surf'}},
  {k:'wine',q:'And finally, where’s your weekend escape?',s:{n:'Napa Valley',t:'A few Cabernets and a long lunch.',img:'napa',card:'napa'},y:{n:'Hunter Valley',t:'Crisp white and roos in the vines.',img:'hunter',card:'hunter'}}];
 const N=['Sydney Proper','Sydney by the Bay','Sydney Lite','Bondi Bay','Sydcisco','Two Harbors','San Frydney','Golden Coogee','Golden Gate Bronte','San Francidney','San Francisco Proper'];
-const L=['You didn’t blend two cities. You booked a flight home.','A harbour city with one very San Francisco secret.','Sunny side up, with a little fog in the forecast.','Sydney at heart, with a San Francisco streak.','Leaning Sydney, with one foot in the Bay.','A perfect split. Two harbors, one horizon.','San Francisco at heart, with sand in its shoes.','A Bay Area classic that knows its way around a beach.','San Francisco, with a standing booking in Sydney.','San Francisco through and through, with one Aussie accent.','You know what you love, and it’s seven miles by seven.'];
+const L=['You didn’t blend two cities. You booked a one-way flight.','A harbour city with one very San Francisco secret.','Mostly Sydney, with a couple of San Francisco souvenirs.','Sydney at heart, with a San Francisco streak.','Leaning Sydney, with one foot in the Bay.','A perfect split. Two harbors, one horizon.','San Francisco at heart, with sand in its shoes.','A Bay Area classic that knows its way around a beach.','San Francisco, with a standing booking in Sydney.','San Francisco through and through, with one Aussie accent.','You know what you love, and it’s seven miles by seven.'];
 const T=rounds.length;
 
 /* ---------- scene: back to front ---------- */
